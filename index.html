@@ -1,761 +1,1010 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
   <head>
-    <link rel="apple-touch-icon" sizes="180x180" href="./images/favicon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon.png" />
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cut-You ｜ Perth Hair Salon | AI Hair Wash, Haircut & Scalp Treatment in WA</title>
-    <meta
-      name="description"
-      content="Affordable. Experience next-level hair care in Perth. Cut-You offers AI hair wash, professional haircuts, deep conditioning, and scalp treatments. Stylish, relaxing, and designed for all hair types—book your session today."
-    />
-
-    <link rel="canonical" href="https://www.cut-you.com/" />
-    <!-- Local Business Schema -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "HairSalon",
-        "name": "Cut-You",
-        "image": "https://www.cut-you.com/your-image.jpg",
-        "url": "https://www.cut-you.com/",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Perth",
-          "addressRegion": "WA",
-          "addressCountry": "Australia"
-        },
-        "description": "Perth hair salon offering AI hair wash, haircuts, and scalp treatments.",
-        "priceRange": "$$"
-      }
-    </script>
-
-    <!-- Open Graph (Facebook, LINE 分享) -->
-    <meta property="og:title" content="Cut-You ｜ Perth Hair Salon in WA" />
-    <meta
-      property="og:description"
-      content="AI hair wash, haircut, scalp treatment and more. A premium, relaxing hair salon in Perth."
-    />
-    <meta property="og:url" content="https://www.cut-you.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://www.cut-you.com/your-image.jpg" />
-
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Cut-You ｜ Perth Hair Salon" />
-    <meta name="twitter:description" content="AI hair wash, haircut, scalp treatments and more in Perth." />
-    <!-- 載入 Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      /* 確保輪播區域隱藏超出範圍的內容 */
-      .carousel-track {
-        display: flex;
-        transition: transform 0.5s ease-in-out;
-      }
-      .slide {
-        flex: 0 0 100%; /* 每個滑塊佔據 100% 寬度 */
-        min-width: 100%;
-        height: auto;
-        overflow: hidden;
-      }
-      .dot {
-        transition: background-color 0.3s;
-      }
-      .dot.active {
-        background-color: #059669; /* teal-600: 配合 header 主色調 */
-        width: 35px;
-      }
-      /* 自定義 active 導航連結的樣式，使用 Tailwind class 處理 */
-      /* py-5 用於確保在 h-20 的 header 中垂直居中 */
-      .nav-link {
-        @apply text-gray-700 hover:text-teal-600 transition duration-150 py-5;
-      }
-      .nav-link.active {
-        @apply text-teal-700 font-bold border-b-3 border-teal-600;
-        border-bottom-width: 3px; /* 稍微加粗底部線 */
-      }
-      .mobile-menu-link {
-        @apply block px-3 py-3 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 rounded-md;
-      }
-      .mobile-menu-link.active {
-        @apply bg-teal-100 text-teal-700;
-      }
-
-      /* 為了確保 max-h-screen 動畫效果，我們需要手動設定一些過渡屬性 */
-      #mobile-menu {
-        transition:
-          max-height 0.5s ease-in-out,
-          opacity 0.5s ease-in-out;
-      }
-      .serv-svg {
-        width: 100%;
-        height: 120px; /* 你要固定高可以改這裡 */
-        object-fit: contain;
-        object-position: center;
-        display: block;
-      }
-    </style>
+    <title>CUT-YOU ｜ Perth Hair Salon & AI Scalp Spa</title>
+    <!-- 引入日系質感 Google Fonts: 襯線體 Cormorant Garamond 與無襯線體 Noto Sans JP / Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="bg-gray-100 font-sans">
-    <!-- 響應式 Header 導航欄 -->
-    <div id="header-wrapper" class="origin-top w-full">
-      <div id="header-placeholder"></div>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-logo">
+          <span class="logo-main">CUT-YOU</span>
+          <span class="logo-sub">HAIR & AI SCALP SPA</span>
+        </a>
+
+        <!-- 桌機版導覽 -->
+        <nav class="main-nav">
+          <a href="#home">HOME</a>
+          <a href="#ai-spa">AI SCALP SPA</a>
+          <a href="#menu">MENU</a>
+          <a href="#portfolio">PORTFOLIO</a>
+          <a href="#offers">EVENT</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#booking" class="btn-outline desktop-only">BOOK NOW</a>
+          <!-- 手機版漢堡按鈕 -->
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="hamburger-btn"
+            aria-label="Toggle Menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 手機版全螢幕日系抽屜選單 -->
+    <div id="mobile-drawer" class="mobile-drawer">
+      <nav class="mobile-nav-links">
+        <a href="#Home" class="mobile-link"><span>01</span> HOME</a>
+        <a href="#ai-spa" class="mobile-link"><span>02</span> AI SCALP SPA</a>
+        <a href="#menu" class="mobile-link"><span>03</span> MENU</a>
+        <a href="#portfolio" class="mobile-link"><span>04</span> PORTFOLIO</a>
+        <a href="#offers" class="mobile-link"><span>05</span> EVENT</a>
+        <a
+          href="#booking"
+          class="btn-solid mobile-link"
+          style="margin-top: 16px"
+          >BOOK NOW</a
+        >
+      </nav>
     </div>
 
-    <!-- 網頁內容預覽區（僅供預覽效果展示，可隨意滑動） -->
-    <main class="max-w-4xl mx-auto px-6 py-24 text-center text-black relative z-10">
-      <h1 class="text-4xl md:text-6xl font-light tracking-widest mb-4">CUT-YOU</h1>
-      <p class="text-sm md:text-base tracking-widest text-gray-500 uppercase mb-8">
-        AI Artistry & Premium Scalp Care Salon
-      </p>
-    </main>
+    <!-- 主視覺 Hero Section (不對稱日系留白構圖) -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">PERTH, WESTERN AUSTRALIA</p>
+          <h1 class="hero-title">
+            Where Quiet Craft<br />
+            Meets <em>Smart Scalp Care.</em>
+          </h1>
+          <p class="hero-desc">
+            Discover Australia’s first automated AI hair-washing ritual from
+            Taiwan, paired with bespoke Japanese-inspired precision cuts and
+            botanical treatments.
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn-solid">Reserve Your Experience</a>
+            <a href="#menu" class="link-arrow">Explore Menu →</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <!-- 替換為您的 ./images/shopview-4.jpg 或沙龍質感照 -->
+          <div class="image-frame">
+            <img
+              src="./images/shopview-4.jpg"
+              alt="CUT-YOU Tranquil Salon Interior"
+              onerror="this.src = 'https://unsplash.com'"
+            />
+          </div>
+          <span class="vertical-caption">EST. 2024 — ARMADALE, WA</span>
+        </div>
+      </div>
+    </section>
 
-    <main class="py-12">
-      <h3 class="text-3xl font-bold text-red-500 text-center"></h3>
-      <!-- 原始內容: 輪播圖 (保持不變) -->
-      <section class="mb-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-          <!-- 輪播容器 - 設置最大寬度並居中 -->
-          <div id="carouselContainer" class="relative bg-white shadow-xl rounded-xl overflow-hidden">
-            <!-- 輪播內容軌道 -->
-            <div id="carouselTrack" class="carousel-track">
-              <!-- Slide 1 -->
-              <div class="slide relative">
-                <img src="./images/shopview-3.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" />
-                <div
-                  class="absolute inset-0 flex flex-col justify-center items-center text-center p-6 bg-gradient-to-t"
-                >
-                  <p class="text-2xl md:text-6xl font-bold text-white drop-shadow-lg">New Arrival</p>
-                  <p class="text-sm md:text-2xl mt-2 text-white drop-shadow-md">
-                    AI-powered automatic hair shampoo machine.
-                  </p>
-                </div>
+    <!-- 季節限定促銷與最新消息 Seasonal Offers (靜態雜誌排版，可手動切換) -->
+    <section id="offers" class="section offers-section">
+      <div class="container">
+        <div class="offers-header">
+          <div>
+            <span class="eyebrow">SEASONAL CAMPAIGNS</span>
+            <h2 class="section-title">Current Offers & News</h2>
+          </div>
+          <!-- 若超過 2 個活動，可透過右側極簡按鈕手動切換 -->
+          <div class="offers-controls">
+            <button
+              id="offerPrev"
+              class="offer-arrow"
+              aria-label="Previous Offer"
+            >
+              ←
+            </button>
+            <span id="offerPageIndicator" class="offer-indicator">01 / 02</span>
+            <button id="offerNext" class="offer-arrow" aria-label="Next Offer">
+              →
+            </button>
+          </div>
+        </div>
+
+        <!-- 活動卡片容器 (桌機版並排顯示 2 張，手機版單欄顯示) -->
+        <div id="offers-grid" class="offers-grid">
+          <!-- 活動 1 -->
+          <article class="offer-card">
+            <div class="offer-media">
+              <span class="offer-badge">LIMITED OFFER</span>
+              <img
+                src="./images/machine01.png"
+                alt="AI Hair Spa Trial"
+                onerror="this.src = 'https://unsplash.com'"
+              />
+            </div>
+            <div class="offer-body">
+              <span class="offer-date">VALID UNTIL 31 DEC 2026</span>
+              <h3>First-Time AI Scalp Spa Experience</h3>
+              <p>
+                Enjoy Taiwan’s 360° automated herbal hair-washing & red-light
+                therapy at a special introductory price when paired with any
+                cut.
+              </p>
+              <div class="offer-footer">
+                <span class="offer-price">Special $22 <del>$45</del></span>
+                <a href="#booking" class="link-arrow">Book This Offer →</a>
               </div>
+            </div>
+          </article>
 
-              <!-- Slide 2 -->
-              <div class="slide relative">
-                <img src="./images/treatment.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" />
-                <div
-                  class="absolute inset-0 flex flex-col justify-center items-center text-center p-6 bg-gradient-to-t"
-                >
-                  <p class="text-2xl md:text-6xl font-bold text-black drop-shadow-lg">New Arrival</p>
-                  <p class="text-sm md:text-2xl mt-2 text-black drop-shadow-md">HIGH PRESURE WATER PHOTOMETER</p>
-                </div>
+          <!-- 活動 2 -->
+          <article class="offer-card">
+            <div class="offer-media">
+              <span class="offer-badge">SEASONAL SET</span>
+              <img
+                src="./images/treatment.jpg"
+                alt="Botanical Color & Milbon Set"
+                onerror="this.src = 'https://unsplash.com'"
+              />
+            </div>
+            <div class="offer-body">
+              <span class="offer-date">SUMMER CARE</span>
+              <h3>Targeted Scalp Therapy + AI WASH</h3>
+              <p>Restore summer UV-damaged cuticles.</p>
+              <div class="offer-footer">
+                <span class="offer-price">Save $120 on Set</span>
+                <a href="#booking" class="link-arrow">Book This Offer →</a>
               </div>
+            </div>
+          </article>
 
-              <!-- Slide 3 -->
-              <div class="slide relative">
-                <img src="./images/shopview-1.jpg" alt="" class="w-full object-cover" />
-                <div
-                  class="absolute inset-0 flex flex-col justify-center items-center text-center p-6 bg-gradient-to-t"
+          <!-- 活動 3 (點擊箭頭切換下一頁時顯示) -->
+          <!-- <article class="offer-card">
+          <div class="offer-media">
+            <span class="offer-badge">WEEKDAY PRIVILEGE</span>
+            <img src="./images/shopview-4.jpg" alt="Weekday Quiet Hours" onerror="this.src='https://unsplash.com'">
+          </div>
+          <div class="offer-body">
+            <span class="offer-date">MON – WED · 10:00 AM – 2:00 PM</span>
+            <h3>Tranquil Morning Scalp Therapy</h3>
+            <p>Unwind during our quietest weekday hours with 15% off Targeted Scalp Therapy (Anti-Hair Loss / Moisturizing / Anti-Dandruff).</p>
+            <div class="offer-footer">
+              <span class="offer-price">15% OFF Therapy</span>
+              <a href="#booking" class="link-arrow">Book This Offer →</a>
+            </div>
+          </div>
+        </article> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 品牌理念 Concept -->
+    <section id="HOME" class="section concept">
+      <div class="container narrow-container">
+        <div class="section-header center">
+          <span class="section-num">01</span>
+          <h2 class="section-title">The Philosophy</h2>
+          <p class="section-subtitle">
+            Calmness, Precision, and Botanical Purity
+          </p>
+        </div>
+        <p class="lead-paragraph">
+          At CUT-YOU, we believe hair care is a quiet ritual of renewal. Every
+          cut is tailored to your natural bone structure and daily rhythm, using
+          strictly eco-certified, cruelty-free botanicals in a serene, unhurried
+          sanctuary.
+        </p>
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <h3>Bespoke Cut</h3>
+            <p>
+              Tailored silhouettes designed around your hair texture and
+              lifestyle.
+            </p>
+          </div>
+          <div class="pillar-item">
+            <h3>Botanical Care</h3>
+            <p>
+              Gentle, imported formulas that protect hair cuticles and scalp
+              balance.
+            </p>
+          </div>
+          <div class="pillar-item">
+            <h3>Tranquil Space</h3>
+            <p>
+              A peaceful environment crafted to let you unwind from daily rush.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 核心亮點 AI 自動洗頭機與 Q&A -->
+    <section id="ai-spa" class="section ai-section">
+      <div class="container split-layout">
+        <!-- 左側：AI 洗頭機照片 -->
+        <div class="split-media">
+          <div class="image-frame aspect-4-5">
+            <img
+              src="./images/machine01.png"
+              alt="Australia's First AI Hair Washing Machine"
+              onerror="this.src = 'https://unsplash.com'"
+            />
+          </div>
+        </div>
+
+        <!-- 右側：3 大核心特色 + Q&A 常見問題 -->
+        <div class="split-content">
+          <span class="section-num">02</span>
+          <p class="eyebrow">INNOVATION FROM TAIWAN</p>
+          <h2 class="section-title">
+            Australia’s First AI Hair-Washing Ritual
+          </h2>
+          <p class="body-text">
+            Engineered in partnership with leading smart-technology researchers
+            in Taiwan, our automated scalp therapy system delivers a deeply
+            restorative, hands-free cleansing experience.
+          </p>
+
+          <!-- 保留的 3 大核心特色 -->
+          <ul class="feature-list">
+            <li>
+              <span class="feature-title">360° U-Shaped Water Column</span>
+              <span class="feature-detail"
+                >Micro-water jets penetrate deep into pores without tangling or
+                pulling hair.</span
+              >
+            </li>
+            <li>
+              <span class="feature-title">Bio-Red Light Follicle Therapy</span>
+              <span class="feature-detail"
+                >Infrared stimulation promotes scalp circulation and strengthens
+                hair roots.</span
+              >
+            </li>
+            <li>
+              <span class="feature-title">Multi-Mode Intelligent Massage</span>
+              <span class="feature-detail"
+                >Custom rhythm and water pressure calibrated for sensitive
+                scalps.</span
+              >
+            </li>
+          </ul>
+
+          <!-- 新增：AI 洗頭機專屬 Q&A 手風琴區塊 -->
+          <div class="ai-faq">
+            <h3 class="faq-heading">Frequently Asked Questions</h3>
+
+            <div class="faq-item active">
+              <button type="button" class="faq-question">
+                <span
+                  >Will the water jets tangle long hair or feel too
+                  strong?</span
                 >
-                  <p class="text-2xl md:text-6xl font-bold text-white drop-shadow-lg">Welcome</p>
-                  <p class="text-sm md:text-2xl mt-2 text-white drop-shadow-md">CUT-YOU in Armadale</p>
-                </div>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Not at all. The U-shaped water jets follow the natural
+                  direction of hair growth, gently detangling while cleansing.
+                  Water pressure and temperature are fully adjustable to suit
+                  sensitive scalps.
+                </p>
               </div>
             </div>
 
-            <!-- 左右控制按鈕 -->
-            <button
-              id="prevBtn"
-              class="absolute top-1/2 left-0 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white p-3 rounded-r-lg focus:outline-none transition duration-300 z-10"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <button
-              id="nextBtn"
-              class="absolute top-1/2 right-0 transform -translate-y-1/2 bg-black bg-opacity-30 hover:bg-opacity-50 text-white p-3 rounded-l-lg focus:outline-none transition duration-300 z-10"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+            <div class="faq-item">
+              <button type="button" class="faq-question">
+                <span>How long does the AI Hair Spa session take?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  A complete herbal AI scalp spa ritual takes approximately
+                  20–25 minutes, including deep pore cleansing, herbal
+                  conditioning, bio-red light therapy, and relaxing neck/head
+                  water massage.
+                </p>
+              </div>
+            </div>
 
-            <!-- 導航圓點 (Dots) -->
-            <div
-              id="dotsContainer"
-              class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 p-2 rounded-full bg-black bg-opacity-10"
-            >
-              <!-- 圓點將由 JavaScript 動態生成 -->
+            <div class="faq-item">
+              <button type="button" class="faq-question">
+                <span>What are the benefits of AI SPA Shampoo?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  AI SPA Shampoo helps stimulate blood circulation in the scalp,
+                  activate hair follicles, and improve the scalp environment.
+                  These benefits can help:<br /><br />-Reduce hair loss<br />-Control
+                  excess oil production<br />-Minimize dandruff<br />-Balance
+                  the scalp's pH level<br />-Maintain healthy scalp and hair
+                  conditions,
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </section>
-      <script>
-        const track = document.getElementById('carouselTrack')
-        const slides = Array.from(track.children)
-        const nextButton = document.getElementById('nextBtn')
-        const prevButton = document.getElementById('prevBtn')
-        const dotsContainer = document.getElementById('dotsContainer')
+      </div>
+    </section>
 
-        const slideCount = slides.length
-        let currentSlideIndex = 0
+    <!-- 日系雜誌風價目表 Menu -->
+    <!-- 03 日系雜誌風價目表 Menu (3 欄並排：剪洗護 / 染護 / 燙髮) -->
+    <section id="menu" class="section menu-section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Service Menu</h2>
+          <p class="section-subtitle">
+            Transparent pricing with zero hidden fees
+          </p>
+        </div>
 
-        // 生成圓點
-        const generateDots = () => {
-          for (let i = 0; i < slideCount; i++) {
-            const dot = document.createElement('span')
-            dot.className = 'dot w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition cursor-pointer'
-            dot.addEventListener('click', () => moveToSlide(i))
-            dotsContainer.appendChild(dot)
+        <div class="menu-grid">
+          <!-- 類別 1: 剪髮與 AI 洗護 -->
+          <div class="menu-category">
+            <h3 class="category-title">Cut & AI Hair Spa</h3>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">AI Hair Spa Shampoo (Herb)</span>
+                <span class="item-note"
+                  >Automated 360° deep cleanse & red-light scalp massage</span
+                >
+              </div>
+              <span class="item-price">$45</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Lady Standard Cut</span>
+              </div>
+              <span class="item-price">$20</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Men Standard Cut</span>
+              </div>
+              <span class="item-price">$18</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Boy / Girl Standard Cut</span>
+              </div>
+              <span class="item-price">$18 / $20</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Styling (Lady / Men / Kids)</span>
+              </div>
+              <span class="item-price">$25</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Beard Trim / Line</span>
+              </div>
+              <span class="item-price">$10</span>
+            </div>
+          </div>
+
+          <!-- 類別 2: 染髮與深層護髮 -->
+          <div class="menu-category">
+            <h3 class="category-title">Botanical Colour & Treatment(Appointment needed)</h3>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Botanical Colour — Short</span>
+                <span class="item-note">Above ear length</span>
+              </div>
+              <span class="item-price">$70</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Botanical Colour — Medium</span>
+                <span class="item-note">Shoulder length</span>
+              </div>
+              <span class="item-price">$90</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Botanical Colour — Long</span>
+                <span class="item-note"
+                  >Over shoulder (Extra long from +$30)</span
+                >
+              </div>
+              <span class="item-price">$110</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">MILBON Deep Repair Treatment</span>
+                <span class="item-note"
+                  >Molecular cuticle restoration for shine & elasticity</span
+                >
+              </div>
+              <span class="item-price">$120</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Targeted Scalp Therapy</span>
+                <span class="item-note"
+                  >Anti-Hair Loss / Moisturizing / Anti-Dandruff</span
+                >
+              </div>
+              <span class="item-price">$120</span>
+            </div>
+          </div>
+
+          <!-- 類別 3: 新增日系燙髮 Perm -->
+          <div class="menu-category">
+            <h3 class="category-title">Perm(Appointment needed)</h3>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Cold Perm </span>
+                <span class="item-note"
+                  >Natural Korean & Japanese volume waves (Cut included)</span
+                >
+              </div>
+              <span class="item-price">From $95</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Cold Perm — Short / Medium</span>
+                <span class="item-note"
+                  >Soft, airy curls tailored to hair texture</span
+                >
+              </div>
+              <span class="item-price">From $110</span>
+            </div>
+           
+            <div class="menu-item">
+              <div class="item-info">
+                <span class="item-name">Fringe / Root Volume Perm</span>
+                <span class="item-note"
+                  >Targeted lift for bangs or crown flatness</span
+                >
+              </div>
+              <span class="item-price">$55</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品集 Portfolio (隨機排序 + 一次3張自動輪播) -->
+    <section id="portfolio" class="section portfolio-section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-num">05</span>
+          <h2 class="section-title">Exquisite Portfolio</h2>
+          <p class="section-subtitle">
+            Curated looks tailored to individual bone structure & texture
+          </p>
+        </div>
+
+        <!-- 分類篩選按鈕 -->
+        <div class="portfolio-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="mens">Men's</button>
+          <button class="filter-btn" data-filter="ladies">Ladies'</button>
+          <button class="filter-btn" data-filter="other">Scalp & Color</button>
+        </div>
+
+        <!-- 輪播外框與左右箭頭 -->
+        <div class="carousel-wrapper">
+          <button
+            id="prevSlide"
+            class="carousel-nav prev"
+            aria-label="Previous"
+          >
+            ←
+          </button>
+
+          <div class="carousel-viewport">
+            <div id="portfolio-track" class="portfolio-track">
+              <!-- JS 會自動在此產生隨機排序的 50+ 張作品卡片 -->
+            </div>
+          </div>
+
+          <button id="nextSlide" class="carousel-nav next" aria-label="Next">
+            →
+          </button>
+        </div>
+
+        <!-- 頁數指示器 -->
+        <div id="carousel-counter" class="carousel-counter"></div>
+      </div>
+    </section>
+    <!-- 預約與門市資訊 CONTACT & Booking -->
+    <section id="contact" class="section access-section">
+      <div class="container access-grid">
+        <div class="access-info">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Visit Our Salon</h2>
+          <p class="body-text">
+            Walk-ins are warmly welcomed during salon hours, or send an inquiry
+            below to reserve your preferred time.
+          </p>
+
+          <div class="info-block">
+            <h4>LOCATION</h4>
+            <p>
+              Shop 2.64 Armadale Shopping City<br />Perth, WA 6112, Australia
+            </p>
+            <p class="muted-note">
+              Parking Area – Entry 4, opposite TAFE (next to Target)
+            </p>
+          </div>
+
+          <div class="info-block">
+            <h4>OPENING HOURS</h4>
+            <ul class="hours-list">
+              <li><span>Mon – Fri</span><span>9:00 AM – 5:30 PM</span></li>
+              <li><span>Saturday</span><span>9:00 AM – 5:00 PM</span></li>
+              <li><span>Sunday</span><span>11:00 AM – 5:00 PM</span></li>
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h4>CONTACT</h4>
+            <p>
+              <a href="mailto:auQuickcut@gmail.com">auQuickcut@gmail.com</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- 右側：日系極簡聯繫表單 -->
+        <div id="booking" class="booking-card">
+          <h3>Appointment & Inquiry</h3>
+          <!-- 右側：日系極簡聯繫表單 (串接 Google Apps Script) -->
+          <div id="booking" class="booking-card">
+            <h3>Appointment & Inquiry</h3>
+            <form id="contact-form" class="minimal-form">
+              <div class="form-group">
+                <!-- 隱形防機器人陷阱：真人看不到，機器人填了就會被後端直接丟棄 -->
+                <input
+                  type="text"
+                  name="website_url"
+                  style="display: none !important"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+
+                <label for="name">Name *</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Your full name"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="04XX XXX XXX"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="inquiry-type">Services of Interest *</label>
+                <select id="inquiry-type" name="inquiry_type" required>
+                  <option value="" disabled selected>
+                    -- Select an option --
+                  </option>
+                  <option value="Appointment">1 — Appointment Booking</option>
+                  <option value="Feedback">2 — Feedback</option>
+                  <option value="Careers">3 — Careers</option>
+                  <option value="Other">4 — Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  placeholder="Preferred date, time, or service details..."
+                  required
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                id="submit-btn"
+                class="btn-solid full-width"
+              >
+                Send Message
+              </button>
+
+              <!-- 日系極簡送出狀態提示框 -->
+              <div id="form-message" class="form-feedback hidden"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 頁尾 Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>CUT-YOU — AI Artistry & Premium Scalp Care Salon, Perth WA</p>
+        <p>© 2026 CUT-YOU. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      // 1. 手機版漢堡選單開關（事件委派版，100% 響應點擊）
+      document.addEventListener("click", (e) => {
+        const menuBtn = e.target.closest("#mobile-menu-btn");
+        const mobileLink = e.target.closest(".mobile-link");
+        const mobileDrawer = document.getElementById("mobile-drawer");
+        const btnElement = document.getElementById("mobile-menu-btn");
+
+        if (menuBtn && mobileDrawer) {
+          const isOpen = mobileDrawer.classList.toggle("active");
+          menuBtn.classList.toggle("open", isOpen);
+          document.body.style.overflow = isOpen ? "hidden" : "";
+        }
+
+        if (mobileLink && mobileDrawer) {
+          mobileDrawer.classList.remove("active");
+          if (btnElement) btnElement.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+      });
+
+      // 2. 作品集隨機洗牌 + 一次 3 張自動輪播
+      document.addEventListener("DOMContentLoaded", () => {
+        // 【設定區】請將照片放入 ./images/portfolio/，並依規則命名：
+        // mens-1.jpg ~ mens-20.jpg / ladies-1.jpg ~ ladies-20.jpg / other-1.jpg ~ other-15.jpg
+        // 以後增減照片只需修改下方 count 的數字即可
+        const portfolioConfig = [
+          {
+            category: "mens",
+            tag: "MEN'S",
+            title: "Men's Precision Cut",
+            count: 10,
+          },
+          {
+            category: "ladies",
+            tag: "LADIES'",
+            title: "Ladies' Bespoke Style",
+            count: 8,
+          },
+          {
+            category: "other",
+            tag: "SCALP & COLOR",
+            title: "Botanical Spa & Color",
+            count: 0,
+          },
+        ];
+
+        const track = document.getElementById("portfolio-track");
+        const counterEl = document.getElementById("carousel-counter");
+        const prevBtn = document.getElementById("prevSlide");
+        const nextBtn = document.getElementById("nextSlide");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+
+        let allItems = [];
+        portfolioConfig.forEach((group) => {
+          for (let i = 1; i <= group.count; i++) {
+            allItems.push({
+              category: group.category,
+              tag: group.tag,
+              title: `${group.title} #${String(i).padStart(2, "0")}`,
+              src: `./portfolio/${group.category}-${i}.jpg`,
+            });
+          }
+        });
+
+        // Fisher-Yates 隨機洗牌演算法
+        function shuffleArray(array) {
+          const arr = [...array];
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+          return arr;
+        }
+
+        let currentItems = [];
+        let currentIndex = 0;
+        let autoPlayTimer = null;
+
+        function getVisibleCount() {
+          if (window.innerWidth <= 600) return 1;
+          if (window.innerWidth <= 900) return 2;
+          return 3;
+        }
+
+        function renderPortfolio(filterCategory = "all") {
+          if (!track) return;
+          const filtered =
+            filterCategory === "all"
+              ? allItems
+              : allItems.filter((item) => item.category === filterCategory);
+
+          currentItems = shuffleArray(filtered);
+          currentIndex = 0;
+
+          track.innerHTML = currentItems
+            .map(
+              (item) => `
+        <div class="portfolio-card">
+          <div class="image-frame aspect-4-5">
+            <img src="${item.src}" alt="${item.title}" loading="lazy" onerror="this.src='https://unsplash.com'">
+          </div>
+          <div class="portfolio-meta">
+            <span class="portfolio-tag">${item.tag}</span>
+            <h4>${item.title}</h4>
+          </div>
+        </div>
+      `,
+            )
+            .join("");
+
+          updateSlidePosition();
+          resetAutoPlay();
+        }
+
+        function updateSlidePosition() {
+          if (!track) return;
+          const visibleCount = getVisibleCount();
+          const maxIndex = Math.max(0, currentItems.length - visibleCount);
+
+          if (currentIndex > maxIndex) currentIndex = 0;
+          if (currentIndex < 0) currentIndex = maxIndex;
+
+          const card = track.querySelector(".portfolio-card");
+          if (card) {
+            const gap = 28;
+            const moveDistance = currentIndex * (card.offsetWidth + gap);
+            track.style.transform = `translateX(-${moveDistance}px)`;
+          }
+
+          if (counterEl && currentItems.length > 0) {
+            const endNum = Math.min(
+              currentIndex + visibleCount,
+              currentItems.length,
+            );
+            counterEl.textContent = `${currentIndex + 1} – ${endNum} / ${currentItems.length}`;
           }
         }
 
-        // 更新幻燈片與圓點
-        const updateCarousel = () => {
-          track.style.transform = `translateX(-${currentSlideIndex * 100}%)`
-          Array.from(dotsContainer.children).forEach((dot, index) => {
-            dot.classList.toggle('active', index === currentSlideIndex)
-            dot.classList.toggle('opacity-50', index !== currentSlideIndex)
-          })
+        function nextSlide() {
+          const step = getVisibleCount();
+          const maxIndex = Math.max(0, currentItems.length - step);
+          currentIndex =
+            currentIndex + step > maxIndex && currentIndex < maxIndex
+              ? maxIndex
+              : currentIndex >= maxIndex
+                ? 0
+                : currentIndex + step;
+          updateSlidePosition();
         }
 
-        const moveToSlide = (i) => ((currentSlideIndex = i), updateCarousel())
-        const moveNext = () => ((currentSlideIndex = (currentSlideIndex + 1) % slideCount), updateCarousel())
-        const movePrev = () => (
-          (currentSlideIndex = (currentSlideIndex - 1 + slideCount) % slideCount),
-          updateCarousel()
-        )
-
-        nextButton.addEventListener('click', moveNext)
-        prevButton.addEventListener('click', movePrev)
-
-        window.onload = () => {
-          generateDots()
-          updateCarousel()
-        }
-      </script>
-
-      <!-- 💎 第一欄: 圖片左, 文字右 (關於我們 / AI 科技洗頭機) -->
-      <section class="py-24 bg-[#faf8f5] overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <!-- 區塊小標題：法式奢華風字距拉大 -->
-          <div class="text-center mb-16">
-            <span class="text-xs tracking-[0.3em] text-[#9f892f] font-semibold uppercase block mb-3">NEW ARRIVAL</span>
-            <h2 class="text-3xl sm:text-4xl font-light tracking-widest text-[#1c1a17] uppercase">
-              The Future of Scalp Artistry
-            </h2>
-          </div>
-
-          <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-            <!-- 左側圖片：帶有細微香檳金外框與流暢懸停提拉 -->
-            <div
-              class="w-full lg:w-1/2 rounded-2xl overflow-hidden border border-[#9f892f]/15 shadow-xl hover:shadow-2xl hover:border-[#9f892f]/30 transform hover:scale-[1.01] transition-all duration-500"
-            >
-              <img
-                src="./images/shopview-2.jpg"
-                alt="Salon Premium View"
-                class="w-full h-[320px] sm:h-[450px] object-cover"
-                onerror="
-                  this.src = 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80'
-                "
-              />
-            </div>
-
-            <!-- 右側內容：精緻排版與高雅香檳金勾選清單 -->
-            <div class="w-full lg:w-1/2 space-y-8">
-              <h3 class="text-2xl sm:text-3xl font-light tracking-wide text-[#1c1a17] leading-tight">
-                Australia’s First <br />
-                <span class="text-[#9f892f] font-normal">Automatic Hair-Washing Machine</span>
-              </h3>
-
-              <p class="text-gray-600 text-sm sm:text-base leading-relaxed font-light">
-                We have partnered with a leading smart-technology R&D company from Taiwan to bring this innovative
-                solution to Australia. Our automatic hair-washing machine integrates intelligent sensors, gentle water
-                flow, and multi-mode scalp massage to deliver precise care and deep cleansing—creating a truly
-                salon-quality experience. With thoughtful safety features and an intuitive, user-friendly design, the
-                machine makes hair washing effortless. Let advanced technology help you relax, rejuvenate, and elevate
-                your quality of life.
-              </p>
-
-              <!-- 精緻極細金線勾選清單 -->
-              <ul class="space-y-4 text-xs sm:text-sm tracking-wide text-gray-700 font-light">
-                <li class="flex items-start">
-                  <svg
-                    class="h-5 w-5 text-[#9f892f] mr-3 flex-shrink-0 mt-0.5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  <span>Market-Optimized, Traffic-Driven Product Design</span>
-                </li>
-                <li class="flex items-start">
-                  <svg
-                    class="h-5 w-5 text-[#9f892f] mr-3 flex-shrink-0 mt-0.5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  <span>A Systematic and Seamless Comfort Experience</span>
-                </li>
-                <li class="flex items-start">
-                  <svg
-                    class="h-5 w-5 text-[#9f892f] mr-3 flex-shrink-0 mt-0.5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  <span>A Multifunctional Design for Deep Relaxation of Body and Mind</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 💎 第二欄: 文字左, 圖片右 (交替規格排版) -->
-      <section class="py-24 bg-[#f4f1eb]/50 border-t border-b border-[#9f892f]/10">
-        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div class="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-16">
-            <!-- 右側圖片：香檳金外框與微投影 -->
-            <div
-              class="w-full lg:w-1/2 rounded-2xl overflow-hidden border border-[#9f892f]/15 shadow-xl hover:shadow-2xl hover:border-[#9f892f]/30 transform hover:scale-[1.01] transition-all duration-500"
-            >
-              <img
-                src="./images/machine01.png"
-                alt="AI Smart Hair Washing Machine"
-                class="w-full h-[320px] sm:h-[450px] object-cover"
-                onerror="
-                  this.src =
-                    'https://images.unsplash.com/photo-1522337360788-8b13edd793be?auto=format&fit=crop&w=800&q=80'
-                "
-              />
-            </div>
-
-            <!-- 左側文字與極簡科技規格表 -->
-            <div class="w-full lg:w-1/2 space-y-8">
-              <span class="text-xs tracking-[0.3em] text-[#9f892f] font-semibold uppercase block">AUTOMATION ERA</span>
-              <h3 class="text-2xl sm:text-3xl font-light tracking-widest text-[#1c1a17]">Automatic Washing System</h3>
-
-              <p class="text-gray-600 text-sm sm:text-base leading-relaxed font-light">
-                The fully automatic hair-washing machine replaces manual labor with an advanced, hands-free system,
-                offering customers a more affordable, comfortable, healthy, and safe hair-washing experience. In this
-                new era of automation, the machine not only reduces labor costs but also attracts more customers,
-                boosting overall business efficiency.
-              </p>
-
-              <!-- 💎 升級：極簡奢華規格格線排版 (Minimalist Tech Grid) -->
-              <div
-                class="border-t border-b border-[#9f892f]/20 py-5 space-y-4 text-xs sm:text-sm tracking-widest font-light text-gray-700"
-              >
-                <div class="flex justify-between items-center">
-                  <span class="text-gray-400 uppercase">SPECIFICATIONS</span>
-                  <span class="text-[#1c1a17] font-medium">L 220cm &times; W 85cm &times; H 90cm</span>
-                </div>
-                <div class="flex justify-between items-center pt-3 border-t border-gray-200/60">
-                  <span class="text-gray-400 uppercase">VOLTAGE</span>
-                  <span class="text-[#1c1a17] font-medium">220V (requires 2 sockets)</span>
-                </div>
-                <div class="flex justify-between items-center pt-3 border-t border-gray-200/60">
-                  <span class="text-gray-400 uppercase">POWER CONSUMPTION</span>
-                  <span class="text-[#1c1a17] font-medium">Total power &le; 1000W</span>
-                </div>
-              </div>
-
-              <!-- 奢華微滑過動畫的連結按鈕 -->
-              <div class="pt-2">
-                <a
-                  href="./machine.html"
-                  class="inline-flex items-center text-xs tracking-[0.2em] uppercase text-[#9f892f] hover:text-[#bfa64e] font-semibold transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[1px] after:bg-[#9f892f] hover:after:bg-[#bfa64e] after:transition-colors"
-                >
-                  View More Machine Specs &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 💎 第三區塊 (原第四欄): 我們的承諾與價值觀 (Our Values) -->
-      <section class="py-24 bg-[#faf8f5]">
-        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <!-- 頂部奢華導言 -->
-          <div class="text-center max-w-3xl mx-auto mb-20">
-            <span class="text-xs tracking-[0.3em] text-[#9f892f] font-semibold uppercase block mb-3"
-              >OUR PHILOSOPHY</span
-            >
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-widest text-[#1c1a17] mb-6 leading-tight">
-              Delivering a Premium Service
-            </h2>
-            <p class="text-gray-500 text-sm sm:text-base leading-relaxed font-light">
-              Our team of skilled stylists are passionate about hair and dedicated to delivering results that exceed
-              your expectations. With years of experience and ongoing training in the latest techniques and trends, you
-              can trust us to create the perfect look for you. We understand that every client is unique, which is why
-              we take the time to listen to your needs and preferences before crafting a customized haircut that suits
-              your individual style and personality. We believe in using only the best products to nourish and enhance
-              your hair.
-            </p>
-          </div>
-
-          <!-- 💎 承諾單一卡片：升級為細邊暖白霧金框 (Champagne Soft-Card) -->
-          <div
-            class="group bg-[#fcfbfa] border border-[#9f892f]/15 rounded-3xl p-8 sm:p-12 transition-all duration-500 hover:border-[#9f892f]/30 hover:shadow-xl hover:shadow-[#9f892f]/5"
-          >
-            <div class="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12">
-              <!-- 圖標容器：純向量香檳金細線指南針圖標 -->
-              <div
-                class="w-20 h-20 sm:w-24 sm:h-24 bg-[#faf8f5] rounded-2xl flex items-center justify-center border border-[#9f892f]/20 ring-4 ring-[#9f892f]/5 transition-transform duration-500 group-hover:scale-105 flex-shrink-0"
-              >
-                <svg
-                  class="w-10 h-10 sm:w-12 sm:h-12 text-[#9f892f]"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.2"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253"
-                  />
-                </svg>
-              </div>
-
-              <!-- 文字內容 -->
-              <div class="flex-1 text-center lg:text-left space-y-4">
-                <h3
-                  class="text-2xl font-light tracking-widest text-[#1c1a17] transition-colors group-hover:text-[#9f892f]"
-                >
-                  Our Commitment
-                </h3>
-                <p class="text-gray-500 text-sm sm:text-base leading-relaxed font-light">
-                  Our existence is based on a set of unbreakable principles that guide every interaction we have with
-                  our customers, our teams, and the planet.
-                </p>
-
-                <!-- 核心價值列表：暖金色細線勾選 -->
-                <ul class="space-y-3.5 text-xs sm:text-sm text-gray-700 tracking-wide font-light text-left pt-2">
-                  <li class="flex items-center">
-                    <svg
-                      class="w-5 h-5 mr-3 text-[#9f892f] flex-shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      viewBox="0 0 24 24"
-                    >
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                    </svg>
-                    <span
-                      >Professional Craftsmanship: Pursuing technological excellence and continuous innovation.</span
-                    >
-                  </li>
-                  <li class="flex items-center">
-                    <svg
-                      class="w-5 h-5 mr-3 text-[#9f892f] flex-shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      viewBox="0 0 24 24"
-                    >
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                    </svg>
-                    <span
-                      >Sustainability and Environmental Protection: Prioritizing eco-friendly products and environmental
-                      duty.</span
-                    >
-                  </li>
-                  <li class="flex items-center">
-                    <svg
-                      class="w-5 h-5 mr-3 text-[#9f892f] flex-shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      viewBox="0 0 24 24"
-                    >
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                    </svg>
-                    <span
-                      >Customer-Centric Approach: Providing customized services and placing customer experience at the
-                      core.</span
-                    >
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 💎 區塊四: 為什麼選擇我們？ (Why Choose Us?) -->
-      <section class="py-24 bg-[#f4f1eb]/30 border-t border-[#9f892f]/10">
-        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div class="text-center max-w-2xl mx-auto mb-20">
-            <span class="text-xs tracking-[0.3em] text-[#9f892f] font-semibold uppercase block mb-3">ADVANTAGES</span>
-            <h2 class="text-3xl sm:text-4xl font-light tracking-widest text-[#1c1a17]">Why Choose Us?</h2>
-            <p class="text-gray-400 text-sm tracking-wider mt-3 font-light">
-              We combine professional expertise with high-quality service to ensure an unparalleled experience.
-            </p>
-          </div>
-
-          <!-- 💎 升級：優勢兩欄式特點列表 (法式霧金極簡佈局) -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-12">
-            <!-- 優勢 1: 大師級設計師 -->
-            <div class="flex items-start gap-5 p-4 rounded-2xl transition-all duration-300 hover:bg-white/45">
-              <!-- Icon: 皇冠 (Crown SVG) -->
-              <div class="text-[#9f892f] flex-shrink-0 mt-1">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
-                  />
-                </svg>
-              </div>
-              <div class="space-y-1.5">
-                <h4 class="text-lg font-medium text-[#1c1a17] tracking-wider">Experienced Design Team</h4>
-                <p class="text-sm text-gray-500 leading-relaxed font-light">
-                  Our seasoned designers, with years of experience, bring you the most cutting-edge styles.
-                </p>
-              </div>
-            </div>
-
-            <!-- 優勢 2: 頂級沙龍產品 -->
-            <div class="flex items-start gap-5 p-4 rounded-2xl transition-all duration-300 hover:bg-white/45">
-              <!-- Icon: 星座/微光 (Sparkles SVG) -->
-              <div class="text-[#9f892f] flex-shrink-0 mt-1">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M9.813 15.904L9 21l-1.81-5.096L2 15l5.096-1.81L9 8l1.81 5.096L16 15l-6.187.904zM18.071 5.929l-.707.707m-1.414 1.414l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-                  />
-                </svg>
-              </div>
-              <div class="space-y-1.5">
-                <h4 class="text-lg font-medium text-[#1c1a17] tracking-wider">Premium Salon Products</h4>
-                <p class="text-sm text-gray-500 leading-relaxed font-light">
-                  All products are from internationally renowned salon brands, ensuring your hair receives optimal
-                  nourishment.
-                </p>
-              </div>
-            </div>
-
-            <!-- 優勢 3: 靜謐放鬆空間 (原重複名，語意美化為極致護理體驗) -->
-            <div class="flex items-start gap-5 p-4 rounded-2xl transition-all duration-300 hover:bg-white/45">
-              <!-- Icon: 葉子/舒緩 (Leaf SVG) -->
-              <div class="text-[#9f892f] flex-shrink-0 mt-1">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 3v18m0-18h-.01M12 3c-4.418 0-8 3.582-8 8a8 8 0 008 8m0-16c4.418 0 8 3.582 8 8a8 8 0 01-8 8"
-                  />
-                </svg>
-              </div>
-              <div class="space-y-1.5">
-                <h4 class="text-lg font-medium text-[#1c1a17] tracking-wider">Tranquil Healing Care</h4>
-                <p class="text-sm text-gray-500 leading-relaxed font-light">
-                  We provide a tranquil and relaxing space, allowing you to unwind and rejuvenate while enjoying your
-                  premium scalp services.
-                </p>
-              </div>
-            </div>
-
-            <!-- 優勢 4: 舒適沙龍設施 -->
-            <div class="flex items-start gap-5 p-4 rounded-2xl transition-all duration-300 hover:bg-white/45">
-              <!-- Icon: 沙龍建築 (House SVG) -->
-              <div class="text-[#9f892f] flex-shrink-0 mt-1">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
-                  />
-                </svg>
-              </div>
-              <div class="space-y-1.5">
-                <h4 class="text-lg font-medium text-[#1c1a17] tracking-wider">Comfortable Salon Environment</h4>
-                <p class="text-sm text-gray-500 leading-relaxed font-light">
-                  We provide a tranquil and relaxing space, allowing you to unwind and rejuvenate while enjoying your
-                  hair services.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <div id="footer-placeholder"></div>
-
-    <!-- 頁腳 (Footer) 區塊 -->
-    <script src="./main.js"></script>
-
-    <!-- 活動海報彈窗 -->
-    <div id="promoModal" class="modal">
-      <span class="close">&times;</span>
-
-      <div class="modal-content">
-        <!-- 換成你的海報檔案 -->
-        <img src="./images/event2.jpg" alt="news" class="promo-image" id="promoImage" />
-      </div>
-    </div>
-    <style>
-      /* 彈窗背景 */
-      .modal {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        position: fixed;
-        top: 0;
-        left: 0;
-
-        width: 100%;
-        height: 100%;
-
-        background: rgba(0, 0, 0, 0.85);
-
-        z-index: 9999;
-      }
-
-      /* 內容區 */
-      .modal-content {
-        position: relative;
-
-        width: 90vw;
-        height: 90vh;
-
-        display: flex;
-        justify-content: center;
-        align-items: center;
-
-        overflow: auto;
-      }
-
-      /* 海報 */
-      .promo-image {
-        max-width: 70%;
-        max-height: 70%;
-
-        width: auto;
-        height: auto;
-
-        object-fit: contain;
-
-        cursor: zoom-in;
-
-        transition: transform 0.3s ease;
-      }
-
-      /* 關閉按鈕 */
-      .close {
-        position: fixed;
-
-        top: 15px;
-        right: 25px;
-
-        color: white;
-
-        font-size: 50px;
-        font-weight: bold;
-
-        cursor: pointer;
-
-        z-index: 10000;
-      }
-
-      .close:hover {
-        color: #ffcc00;
-      }
-
-      /* 手機版 */
-      @media (max-width: 768px) {
-        .modal-content {
-          width: 100vw;
-          height: 100vh;
-
-          padding: 0;
-          margin: 0;
+        function prevSlide() {
+          const step = getVisibleCount();
+          const maxIndex = Math.max(0, currentItems.length - step);
+          currentIndex =
+            currentIndex - step < 0 && currentIndex > 0
+              ? 0
+              : currentIndex <= 0
+                ? maxIndex
+                : currentIndex - step;
+          updateSlidePosition();
         }
 
-        .promo-image {
-          width: 100%;
-          height: 100%;
-
-          object-fit: contain;
+        function resetAutoPlay() {
+          clearInterval(autoPlayTimer);
+          autoPlayTimer = setInterval(nextSlide, 4000);
         }
 
-        .close {
-          top: 10px;
-          right: 15px;
-
-          font-size: 40px;
+        if (nextBtn && prevBtn) {
+          nextBtn.addEventListener("click", () => {
+            nextSlide();
+            resetAutoPlay();
+          });
+          prevBtn.addEventListener("click", () => {
+            prevSlide();
+            resetAutoPlay();
+          });
         }
-      }
-    </style>
+
+        if (track) {
+          track.addEventListener("mouseenter", () =>
+            clearInterval(autoPlayTimer),
+          );
+          track.addEventListener("mouseleave", resetAutoPlay);
+        }
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            filterBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderPortfolio(btn.getAttribute("data-filter"));
+          });
+        });
+
+        window.addEventListener("resize", updateSlidePosition);
+
+        renderPortfolio("all");
+      });
+    </script>
     <script>
-      const modal = document.getElementById('promoModal')
-      const closeBtn = document.querySelector('.close')
-      const img = document.getElementById('promoImage')
+      // 3. 季節促銷活動手動翻頁（不自動跳動，保留日系閱讀從容感）
+      const offerCards = Array.from(document.querySelectorAll(".offer-card"));
+      const offerPrev = document.getElementById("offerPrev");
+      const offerNext = document.getElementById("offerNext");
+      const offerIndicator = document.getElementById("offerPageIndicator");
+      const offersControls = document.querySelector(".offers-controls");
 
-      /* 關閉按鈕 */
-      closeBtn.onclick = function () {
-        modal.style.display = 'none'
-      }
+      if (offerCards.length > 0) {
+        let offerPage = 0;
 
-      /* 點背景關閉 */
-      modal.onclick = function (e) {
-        if (e.target === modal) {
-          modal.style.display = 'none'
+        function getOffersPerPage() {
+          return window.innerWidth <= 860 ? 1 : 2;
         }
-      }
 
-      /* 點圖片放大縮小 */
-      let zoomed = false
+        function updateOffersView() {
+          const perPage = getOffersPerPage();
+          const totalPages = Math.ceil(offerCards.length / perPage);
 
-      img.addEventListener('click', function (e) {
-        e.stopPropagation()
+          if (offerPage >= totalPages) offerPage = 0;
+          if (offerPage < 0) offerPage = totalPages - 1;
 
-        if (!zoomed) {
-          img.style.transform = 'scale(2)'
-          img.style.cursor = 'zoom-out'
+          // 若活動數量不超過單頁上限，自動隱藏切換按鈕
+          if (offersControls) {
+            offersControls.style.display = totalPages <= 1 ? "none" : "flex";
+          }
 
-          zoomed = true
-        } else {
-          img.style.transform = 'scale(1)'
-          img.style.cursor = 'zoom-in'
+          const start = offerPage * perPage;
+          const end = start + perPage;
 
-          zoomed = false
+          offerCards.forEach((card, idx) => {
+            card.classList.toggle("hidden-offer", idx < start || idx >= end);
+          });
+
+          if (offerIndicator) {
+            offerIndicator.textContent = `${String(offerPage + 1).padStart(2, "0")} / ${String(totalPages).padStart(2, "0")}`;
+          }
         }
-      })
+
+        if (offerPrev && offerNext) {
+          offerPrev.addEventListener("click", () => {
+            offerPage--;
+            updateOffersView();
+          });
+          offerNext.addEventListener("click", () => {
+            offerPage++;
+            updateOffersView();
+          });
+        }
+
+        window.addEventListener("resize", updateOffersView);
+        updateOffersView();
+      }
+      // 4. 點擊「Book This Offer」自動帶入活動名稱並切換預約選項
+      document.addEventListener("click", (e) => {
+        const offerBtn = e.target.closest(".offer-card .link-arrow");
+        if (!offerBtn) return;
+
+        const card = offerBtn.closest(".offer-card");
+        const offerTitle = card?.querySelector("h3")?.textContent.trim();
+        const offerPrice = card
+          ?.querySelector(".offer-price")
+          ?.textContent.replace(/\s+/g, " ")
+          .trim();
+
+        const inquirySelect = document.getElementById("inquiry-type");
+        const messageBox = document.getElementById("message");
+
+        // 自動選取 Appointment Booking
+        if (inquirySelect) {
+          inquirySelect.value = "Appointment";
+        }
+
+        // 自動帶入活動名稱與優惠內容到訊息框
+        if (messageBox && offerTitle) {
+          const priceNote = offerPrice ? ` (${offerPrice})` : "";
+          messageBox.value = `Hi CUT-YOU, I would like to book the "${offerTitle}"${priceNote}.\nPreferred Date & Time: `;
+
+          // 延遲聚焦，避免干擾平滑捲動動畫
+          setTimeout(() => {
+            messageBox.focus();
+          }, 600);
+        }
+      });
+    </script>
+    <script>
+      // 5. AI 洗頭機 Q&A 手風琴展開收合
+      document.addEventListener("click", (e) => {
+        const faqBtn = e.target.closest(".faq-question");
+        if (!faqBtn) return;
+
+        const currentItem = faqBtn.closest(".faq-item");
+        const isAlreadyActive = currentItem.classList.contains("active");
+
+        // 點擊時先收合其他題目，保持右側高度精簡對齊左側照片
+        document.querySelectorAll(".faq-item").forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        if (!isAlreadyActive) {
+          currentItem.classList.add("active");
+        }
+      });
+    </script>
+    <script>
+      // 6. Google Apps Script 顧客回傳表單 (日系提示 + 防重複點擊)
+      const scriptURL = "exec";
+      const contactForm = document.getElementById("contact-form");
+      const formMessage = document.getElementById("form-message");
+      const submitBtn = document.getElementById("submit-btn");
+
+      if (contactForm) {
+        contactForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const formData = new FormData(this);
+          const userEmail = formData.get("email");
+
+          // 鎖定按鈕防止重複送出
+          const originalBtnText = submitBtn.textContent;
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
+
+          try {
+            await fetch(scriptURL, {
+              method: "POST",
+              body: formData,
+              mode: "no-cors", // 確保在各種瀏覽器下串接 Google Apps Script 都不會被 CORS 擋住
+            });
+
+            // 顯示日系風格成功訊息（英文，與全站語系一致）
+            formMessage.className = "form-feedback success";
+            formMessage.innerHTML = `
+          <p class="feedback-title">Thank you — Inquiry Received</p>
+          <p>We have received your message and will reply to <strong>${userEmail}</strong> shortly.</p>
+        `;
+
+            this.reset();
+            setTimeout(() => formMessage.classList.add("hidden"), 8000);
+          } catch (error) {
+            console.error("Form Error:", error);
+
+            formMessage.className = "form-feedback error";
+            formMessage.innerHTML = `
+          <p class="feedback-title">Unable to Send Message</p>
+          <p>Please try again later, or email us directly at <a href="mailto:auQuickcut@gmail.com" style="text-decoration:underline;">auQuickcut@gmail.com</a>.</p>
+        `;
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+        });
+      }
     </script>
   </body>
 </html>
+<!doctype html>
