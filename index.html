@@ -389,15 +389,13 @@
               <div class="item-info">
                 <span class="item-name">Beard Trim / Line</span>
               </div>
-              <span class="item-price">$10</span>
+              <span class="item-price">$12</span>
             </div>
           </div>
 
           <!-- 類別 2: 染髮與深層護髮 -->
           <div class="menu-category">
-            <h3 class="category-title">
-              Botanical Colour & Treatment(Appointment needed)
-            </h3>
+            <h3 class="category-title">Botanical Colour & Treatment(Appointment needed)</h3>
             <div class="menu-item">
               <div class="item-info">
                 <span class="item-name">Botanical Colour — Short</span>
@@ -462,7 +460,7 @@
               </div>
               <span class="item-price">From $110</span>
             </div>
-
+           
             <div class="menu-item">
               <div class="item-info">
                 <span class="item-name">Fringe / Root Volume Perm</span>
@@ -561,7 +559,7 @@
 
         <!-- 右側：日系極簡聯繫表單 -->
         <div id="booking" class="booking-card">
-          <h3>Appointment & Inquiry</h3>
+          <h3></h3>
           <!-- 右側：日系極簡聯繫表單 (串接 Google Apps Script) -->
           <div id="booking" class="booking-card">
             <h3>Appointment & Inquiry</h3>
@@ -610,7 +608,7 @@
 
               <div class="form-group">
                 <label for="inquiry-type">Services of Interest *</label>
-                <select id="inquiry-type" name="doService" required>
+                <select id="inquiry-type" name="inquiry_type" required>
                   <option value="" disabled selected>
                     -- Select an option --
                   </option>
@@ -959,8 +957,7 @@
     </script>
     <script>
       // 6. Google Apps Script 顧客回傳表單 (日系提示 + 防重複點擊)
-      const scriptURL =
-        "https://script.google.com/macros/s/AKfycbyjGvphC89OJZRblrU8Oe-P54L45mIGs8boquTrz5R7WY_d5BvuSNxP2nDaF383Wife/exec";
+      const scriptURL = "https://script.google.com/macros/s/AKfycbyjGvphC89OJZRblrU8Oe-P54L45mIGs8boquTrz5R7WY_d5BvuSNxP2nDaF383Wife/exec";
       const contactForm = document.getElementById("contact-form");
       const formMessage = document.getElementById("form-message");
       const submitBtn = document.getElementById("submit-btn");

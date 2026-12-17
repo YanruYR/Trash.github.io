@@ -1,12 +1,20 @@
+/* =========================================
+   日系高層次紫藤美學變數 (Layered Japanese Wisteria)
+   ========================================= */
 :root {
-  --bg-primary: #f7f5f0; /* 溫潤和紙米白 */
-  --bg-secondary: #efece6; /* 淺亞麻灰米色 */
+  --bg-primary: #f8f6fa; /* 極淺霧紫白（主底色） */
+  --bg-secondary: #ede8f2; /* 柔霧丁香紫（交替區塊） */
+  --bg-deep: #241b2f; /* 深邃紫夜色（用於導覽列與重點區塊壓底，拉出層次） */
   --bg-card: #ffffff; /* 純白卡片襯底 */
-  --text-main: #2c2a27; /* 炭墨深棕（比純黑更柔和） */
-  --text-muted: #757068; /* 暖灰褐輔助字 */
-  --accent-sage: #5c6b5e; /* 日系抹茶鼠尾草綠 */
-  --accent-wood: #a38b73; /* 原木暖棕點綴 */
-  --border-light: #dfdbd2; /* 細緻 1px 隔線 */
+
+  --text-main: #251e2e; /* 深黑莓炭紫 */
+  --text-muted: #6c6378; /* 煙燻灰紫輔助字 */
+  --text-on-dark: #f4eff8; /* 深色背景上的月光白字 */
+
+  --accent-primary: #6e5485; /* 優雅紫藤主色 */
+  --accent-gold: #c2a385; /* 香檳霧金點綴（與深紫搭配最顯貴氣） */
+  --border-light: #ddd5e5; /* 細緻淡紫灰隔線 */
+  --border-dark: rgba(244, 239, 248, 0.14); /* 深底上的微光細線 */
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans:
@@ -167,15 +175,16 @@ h3,
 }
 
 /* =========================================
-   導覽列 Header
+   導覽列 Header (深紫夜色 + 香檳金細節)
    ========================================= */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 1000; /* 確保導覽列永遠在最上層 */
-  background-color: rgba(247, 245, 240, 0.95);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border-light);
+  z-index: 1000;
+  background-color: rgba(36, 27, 47, 0.96); /* 深邃夜紫半透明 */
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-dark);
+  color: var(--text-on-dark);
 }
 
 .header-inner {
@@ -192,15 +201,16 @@ h3,
 
 .logo-main {
   font-size: 1.55rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   font-weight: 500;
+  color: #ffffff;
 }
 
 .logo-sub {
   font-family: var(--font-sans);
   font-size: 0.6rem;
   letter-spacing: 0.24em;
-  color: var(--text-muted);
+  color: var(--accent-gold); /* 香檳金副標 */
 }
 
 .main-nav {
@@ -211,18 +221,103 @@ h3,
 .main-nav a {
   font-size: 0.75rem;
   letter-spacing: 0.18em;
-  color: var(--text-muted);
+  color: rgba(244, 239, 248, 0.75);
 }
 
 .main-nav a:hover {
-  color: var(--text-main);
+  color: var(--accent-gold);
+}
+
+/* 導覽列右側 BOOK NOW 按鈕改為月光白細框 */
+.site-header .btn-outline {
+  border-color: rgba(244, 239, 248, 0.5);
+  color: #ffffff;
+}
+
+.site-header .btn-outline:hover {
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: var(--bg-deep);
+}
+
+/* 手機版漢堡按鈕線條改為月光白，展開變 X 後維持可見 */
+.site-header .hamburger-btn span {
+  background-color: #FFFFFF; /* 未展開時：在深紫導覽列上顯示純白線條 */
+  height: 1.5px;             /* 稍微加粗 0.5px，高解析度手機螢幕更清晰 */
+}
+
+.site-header .hamburger-btn.open span {
+  background-color: var(--text-main); /* 點擊展開白底全螢幕選單後：X 變回深紫色 */
 }
 
 /* =========================================
    主視覺 Hero Section
    ========================================= */
+/* 1. 主視覺 Hero：背景柔光光暈 + 照片錯位雙層畫框 */
 .hero {
-  padding: 80px 0 110px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(110, 84, 133, 0.22) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 10% 80%,
+      rgba(194, 163, 133, 0.18) 0%,
+      transparent 45%
+    ),
+    linear-gradient(160deg, #f4eff8 0%, #faf8fc 55%, #efe9f5 100%);
+}
+
+/* 主視覺背景加入巨幅淡色藝術浮水印，拉開前後景深 */
+.hero::before {
+  content: "CUT-YOU";
+  position: absolute;
+  top: 12%;
+  left: -2%;
+  font-family: var(--font-serif);
+  font-size: clamp(6rem, 15vw, 13rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(110, 84, 133, 0.045);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* 照片背後的錯位立體底框 */
+.hero-visual {
+  position: relative;
+  padding: 0 24px 24px 0;
+}
+
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  right: 8px;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(110, 84, 133, 0.18),
+    rgba(194, 163, 133, 0.25)
+  );
+  border: 1px solid rgba(110, 84, 133, 0.25);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-visual .image-frame {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 24px 50px -12px rgba(36, 27, 47, 0.22);
 }
 
 .hero-grid {
@@ -239,8 +334,7 @@ h3,
 }
 
 .hero-title em {
-  font-style: italic;
-  color: var(--accent-sage);
+  color: var(--accent-primary);
 }
 
 .hero-desc {
@@ -300,13 +394,23 @@ h3,
 }
 
 .pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  padding-top: 48px;
-  border-top: 1px solid var(--border-light);
+  border-top: none;
+  padding-top: 12px;
+  gap: 28px;
 }
 
+.pillar-item {
+  background: linear-gradient(180deg, #ffffff 0%, #faf8fc 100%);
+  padding: 36px 28px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 12px 30px -10px rgba(36, 27, 47, 0.07);
+  transition: var(--transition);
+}
+
+.pillar-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-primary);
+}
 .pillar-item h3 {
   font-size: 1.35rem;
   margin-bottom: 10px;
@@ -317,13 +421,58 @@ h3,
   color: var(--text-muted);
 }
 
-/* =========================================
-   AI 洗頭機介紹 Section
-   ========================================= */
+/* AI 洗頭機專區改為深紫夜色背景，凸顯科技感與高級層次 */
+/* 4. AI 洗頭機專區：深邃紫夜沉浸空間 + 玻璃擬態 Q&A 面板 */
 .ai-section {
-  background-color: var(--bg-secondary);
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 20% 50%,
+    #38284a 0%,
+    #20172b 70%,
+    #171020 100%
+  );
 }
 
+.ai-section .split-media .image-frame {
+  box-shadow:
+    0 0 0 1px rgba(194, 163, 133, 0.3),
+    0 30px 60px -10px rgba(0, 0, 0, 0.55);
+}
+
+.ai-section .eyebrow,
+.ai-section .section-num,
+.ai-section .faq-heading {
+  color: var(--accent-gold);
+}
+
+.ai-section .section-title,
+.ai-section .feature-title,
+.ai-section .faq-question {
+  color: #ffffff;
+}
+
+.ai-section .body-text,
+.ai-section .feature-detail,
+.ai-section .faq-answer p {
+  color: rgba(244, 239, 248, 0.72);
+}
+
+.ai-section .feature-list,
+.ai-section .feature-list li,
+.ai-section .ai-faq,
+.ai-section .faq-item {
+  border-color: var(--border-dark);
+}
+
+.ai-faq {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 239, 248, 0.12);
+  padding: 24px 28px;
+  margin-top: 32px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
 .split-layout {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -360,7 +509,6 @@ h3,
   color: var(--text-muted);
 }
 
-
 /* =========================================
    日系價目表 Menu Section (3 欄響應式佈局)
    ========================================= */
@@ -376,7 +524,16 @@ h3,
   margin-bottom: 20px;
   border-bottom: 1px solid var(--text-main);
 }
-
+.menu-category:nth-child(2) {
+  border-top: 3px solid var(--accent-primary);
+  box-shadow: 0 22px 45px -12px rgba(110, 84, 133, 0.16);
+}
+.menu-category {
+  background: #ffffff;
+  padding: 36px 32px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 15px 35px -15px rgba(36, 27, 47, 0.08);
+}
 /* 平板與手機版自動轉為單欄 */
 @media (max-width: 1024px) {
   .menu-grid {
@@ -384,7 +541,6 @@ h3,
     gap: 48px;
   }
 }
-
 
 .menu-item {
   display: flex;
@@ -463,9 +619,10 @@ h3,
 
 /* 預約表單卡片 */
 .booking-card {
-  background-color: var(--bg-card);
-  padding: 48px;
-  border: 1px solid var(--border-light);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 4px 12px rgba(36, 27, 47, 0.04),
+    0 20px 40px -15px rgba(36, 27, 47, 0.1);
 }
 
 .booking-card h3 {
@@ -628,7 +785,9 @@ h3,
 .faq-answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s ease, padding-bottom 0.35s ease;
+  transition:
+    max-height 0.35s ease,
+    padding-bottom 0.35s ease;
 }
 
 .faq-item.active .faq-answer {
@@ -672,10 +831,22 @@ h3,
   border-bottom-color: var(--text-main);
 }
 
-.portfolio-card {
-  transition:
-    opacity 0.4s ease,
-    transform 0.4s ease;
+/* 6. 作品集圖片卡片：增加景深陰影與懸浮效果 */
+.portfolio-card .image-frame {
+  box-shadow: 0 14px 32px -10px rgba(36, 27, 47, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+/* 7. 按鈕立體微光質感 */
+.btn-solid {
+  background: linear-gradient(135deg, #2d223b 0%, #4a3760 100%);
+  border: none;
+  box-shadow: 0 10px 24px -6px rgba(45, 34, 59, 0.45);
+}
+
+.btn-solid:hover {
+  background: linear-gradient(135deg, #6e5485 0%, #8a6ba3 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -6px rgba(110, 84, 133, 0.55);
 }
 
 .portfolio-card.hide {
@@ -722,7 +893,6 @@ h3,
   position: relative;
 }
 
-
 .hamburger-btn span {
   display: block;
   width: 100%;
@@ -748,8 +918,8 @@ h3,
   flex-direction: column;
   align-items: center;
   justify-content: flex-start; /* 改為從上方開始排列，避免 01、02 被推到螢幕外 */
-  padding: 110px 24px 48px;    /* 避開上方 82px 的導覽列 */
-  overflow-y: auto;            /* 若手機螢幕極小，允許選單內部上下滑動 */
+  padding: 110px 24px 48px; /* 避開上方 82px 的導覽列 */
+  overflow-y: auto; /* 若手機螢幕極小，允許選單內部上下滑動 */
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -946,11 +1116,10 @@ h3,
 }
 
 .offer-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-light);
-  display: flex;
-  flex-direction: column;
-  transition: var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 4px 12px rgba(36, 27, 47, 0.04),
+    0 20px 40px -15px rgba(36, 27, 47, 0.1);
 }
 
 .offer-card.hidden-offer {
@@ -958,8 +1127,10 @@ h3,
 }
 
 .offer-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(44, 42, 39, 0.05);
+  transform: translateY(-8px);
+  box-shadow:
+    0 10px 20px rgba(36, 27, 47, 0.06),
+    0 30px 60px -15px rgba(110, 84, 133, 0.22);
 }
 
 .offer-media {
@@ -1025,11 +1196,14 @@ h3,
   border-top: 1px dashed var(--border-light);
 }
 
+/* 優惠價格與按鈕微調 */
 .offer-price {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  color: var(--accent-sage);
-  font-weight: 500;
+  color: var(--accent-primary);
+}
+
+.btn-solid:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
 }
 
 .offer-price del {
@@ -1070,15 +1244,15 @@ h3,
 }
 
 .form-feedback.success {
-  background-color: #EFF3EE; /* 淡抹茶綠底 */
+  background-color: #f2edf5; /* 淡紫藤底色 */
   border-color: var(--accent-sage);
-  color: #2E3B30;
+  color: #2a2433;
 }
 
 .form-feedback.error {
-  background-color: #F7EFEF; /* 淡赤陶紅底 */
-  border-color: #B86B6B;
-  color: #5C2B2B;
+  background-color: #f7efef; /* 淡赤陶紅底 */
+  border-color: #b86b6b;
+  color: #5c2b2b;
 }
 
 .form-feedback .feedback-title {
