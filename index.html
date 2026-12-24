@@ -3,6 +3,170 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 1. 核心 SEO 標題與描述（針對 Armadale & Perth 在地搜尋） -->
+    <title>
+      CUT-YOU Hair & AI Scalp Spa | Hair Salon in Armadale, Perth WA
+    </title>
+    <meta
+      name="description"
+      content="Visit CUT-YOU in Armadale Shopping City, Perth for affordable Japanese precision haircuts (Men $18, Ladies $20), botanical hair colour, and Australia's first automated AI Scalp Spa & herbal head massage."
+    />
+    <meta
+      name="keywords"
+      content="Hair salon Armadale, Haircut Perth, AI Scalp Spa Perth, Head spa Armadale, Japanese haircut Perth, Men haircut Armadale, Ladies haircut Armadale, CUT-YOU Perth"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="AU-WA" />
+    <meta name="geo.placename" content="Armadale, Perth" />
+    <meta name="geo.position" content="-32.1530;116.0150" />
+
+    <!-- 2. 社群分享預覽（WhatsApp / Facebook / Instagram 傳連結時顯示） -->
+    <meta
+      property="og:title"
+      content="CUT-YOU | Hair Salon & AI Scalp Spa in Armadale, Perth"
+    />
+    <meta
+      property="og:description"
+      content="Precision haircuts from $18 and Australia's first 360° automated herbal AI Scalp Spa in Armadale Shopping City."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./images/shopview-4.jpg" />
+    <meta property="og:locale" content="en_AU" />
+
+    <!-- 3. Google 在地商家 + 價目表結構化資料 (HairSalon Schema) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HairSalon",
+        "name": "CUT-YOU Hair & AI Scalp Spa",
+        "description": "Australia's first automated AI hair-washing ritual from Taiwan paired with bespoke Japanese-inspired precision haircuts and botanical treatments in Armadale, Perth.",
+        "image": "./images/shopview-4.jpg",
+        "email": "auQuickcut@gmail.com",
+        "priceRange": "$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Shop 2.64 Armadale Shopping City, 10 Jull Street",
+          "addressLocality": "Armadale",
+          "addressRegion": "WA",
+          "postalCode": "6112",
+          "addressCountry": "AU"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -32.153,
+          "longitude": 116.015
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "09:00",
+            "closes": "17:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Sunday",
+            "opens": "11:00",
+            "closes": "17:00"
+          }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Haircuts, Botanical Colour & AI Scalp Spa",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "AI Hair Spa Shampoo (Herb)"
+              },
+              "price": "45.00",
+              "priceCurrency": "AUD"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Men Standard Cut" },
+              "price": "18.00",
+              "priceCurrency": "AUD"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Lady Standard Cut"
+              },
+              "price": "20.00",
+              "priceCurrency": "AUD"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Botanical Colour (Short)"
+              },
+              "price": "70.00",
+              "priceCurrency": "AUD"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "MILBON Deep Repair Treatment"
+              },
+              "price": "120.00",
+              "priceCurrency": "AUD"
+            }
+          ]
+        }
+      }
+    </script>
+
+    <!-- 4. Google 常見問答結構化資料 (FAQPage Schema - 爭取搜尋結果直接展開問答) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will the AI hair-washing water jets tangle long hair or feel too strong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not at all. Our U-shaped water jets follow the natural direction of hair growth, gently detangling while cleansing. Both water pressure and temperature are fully adjustable to suit sensitive scalps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does the AI Hair Spa session take at CUT-YOU Perth?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A complete herbal AI scalp spa ritual takes approximately 20 to 25 minutes, including deep pore cleansing, herbal conditioning, bio-red light therapy, and a relaxing neck and head water massage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the benefits of AI SPA Shampoo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI SPA Shampoo stimulates scalp blood circulation, activates hair follicles, helps reduce hair loss, controls excess oil, minimizes dandruff, and balances the scalp's pH level."
+            }
+          }
+        ]
+      }
+    </script>
     <!-- 引入日系質感 Google Fonts: 襯線體 Cormorant Garamond 與無襯線體 Noto Sans JP / Plus Jakarta Sans -->
     <link rel="preconnect" href="https://googleapis.com" />
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
@@ -80,8 +244,9 @@
             Meets <em>Smart Scalp Care.</em>
           </h1>
           <p class="hero-desc">
-            Discover Australia’s first automated AI hair-washing ritual from
-            Taiwan, paired with bespoke Japanese-inspired precision cuts and
+            Welcome to CUT-YOU Hair & AI Scalp Spa in Armadale, Perth.
+            Experience Australia's first automated herbal head spa from Taiwan,
+            paired with bespoke Japanese-inspired precision haircuts and
             botanical treatments.
           </p>
           <div class="hero-actions">
@@ -94,7 +259,7 @@
           <div class="image-frame">
             <img
               src="./images/shopview-4.jpg"
-              alt="CUT-YOU Tranquil Salon Interior"
+              alt="CUT-YOU modern Japanese hair salon and AI scalp spa interior in Armadale Perth"
               onerror="this.src = 'https://unsplash.com'"
             />
           </div>
@@ -244,7 +409,7 @@
           <div class="image-frame aspect-4-5">
             <img
               src="./images/machine01.png"
-              alt="Australia's First AI Hair Washing Machine"
+              alt="Taiwan automated 360 degree AI hair washing machine and red light scalp therapy in Perth"
               onerror="this.src = 'https://unsplash.com'"
             />
           </div>
@@ -255,7 +420,7 @@
           <span class="section-num">02</span>
           <p class="eyebrow">INNOVATION FROM TAIWAN</p>
           <h2 class="section-title">
-            Australia’s First AI Hair-Washing Ritual
+            Australia's First Automated AI Head Spa & Hair-Washing Ritual in Perth
           </h2>
           <p class="body-text">
             Engineered in partnership with leading smart-technology researchers
@@ -337,7 +502,7 @@
                   These benefits can help:<br /><br />-Reduce hair loss<br />-Control
                   excess oil production<br />-Minimize dandruff<br />-Balance
                   the scalp's pH level<br />-Maintain healthy scalp and hair
-                  conditions,
+                  conditions.
                 </p>
               </div>
             </div>
@@ -406,7 +571,7 @@
           <!-- 類別 2: 染髮與深層護髮 -->
           <div class="menu-category">
             <h3 class="category-title">
-              Botanical Colour & Treatment(Appointment needed)
+              Botanical Colour & Treatment (Appointment needed)
             </h3>
             <div class="menu-item">
               <div class="item-info">
@@ -535,7 +700,7 @@
     <section id="contact" class="section access-section">
       <div class="container access-grid">
         <div class="access-info">
-          <span class="section-num">04</span>
+          <span class="section-num"></span>
           <h2 class="section-title">Visit Our Salon</h2>
           <p class="body-text">
             Walk-ins are warmly welcomed during salon hours, or send an inquiry
