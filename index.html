@@ -171,9 +171,7 @@
       }
     </script>
     <!-- 引入日系質感 Google Fonts: 襯線體 Cormorant Garamond 與無襯線體 Noto Sans JP / Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://googleapis.com" />
-    <link rel="preconnect" href="https://gstatic.com" crossorigin />
-    <link href="https://googleapis.com" rel="stylesheet" />
+
     <link rel="stylesheet" href="style.css" />
 
     <title>CUT-YOU | Premium Hair Salon & AI Scalp Spa in Perth</title>
@@ -260,9 +258,14 @@
           <!-- 替換為您的 ./images/shopview-4.jpg 或沙龍質感照 -->
           <div class="image-frame">
             <img
-              src="./images/shopview-4.jpg"
+              src="./images/shopview-1.jpg"
               alt="CUT-YOU modern Japanese hair salon and AI scalp spa interior in Armadale Perth"
-              onerror="this.src = 'https://unsplash.com'"
+              class="slide active"
+            />
+            <img
+              src="./images/shopview-4.jpg"
+              alt="CUT-YOU hair styling and treatment area"
+              class="slide"
             />
           </div>
           <span class="vertical-caption">EST. 2024 — ARMADALE, WA</span>
@@ -408,10 +411,17 @@
       <div class="container split-layout">
         <!-- 左側：AI 洗頭機照片 -->
         <div class="split-media">
-          <div class="image-frame aspect-4-5">
+          <div class="shampooImage-frame">
             <img
               src="./images/machine01.png"
               alt="Taiwan automated 360 degree AI hair washing machine and red light scalp therapy in Perth"
+              class="slide active"
+              onerror="this.src = 'https://unsplash.com'"
+            />
+            <img
+              src="./images/machine02.jpg"
+              alt="Taiwan automated 360 degree AI hair washing machine and red light scalp therapy in Perth"
+              class="slide"
               onerror="this.src = 'https://unsplash.com'"
             />
           </div>
@@ -742,7 +752,7 @@
             <!-- 一鍵開啟手機 Google Maps App 導航按鈕（直接導向你的 Cut you 商家地標） -->
             <div class="map-actions">
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Cut+you+Armadale&query_place_id=ChIJA3fIureTMioRdYMTYqWR62M"
+                href="https://maps.app.goo.gl/6T795cSghb4fyXYe6"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-map-nav"
@@ -796,6 +806,7 @@
                   name="name"
                   required
                   placeholder="Your full name"
+                  autocomplete="name"
                 />
               </div>
 
@@ -808,6 +819,7 @@
                     name="email"
                     required
                     placeholder="you@example.com"
+                    autocomplete="email"
                   />
                 </div>
                 <div class="form-group">
@@ -817,6 +829,7 @@
                     id="phone"
                     name="phone"
                     placeholder="04XX XXX XXX"
+                    autocomplete="tel"
                   />
                 </div>
               </div>
@@ -1388,14 +1401,27 @@
         const quickChips = document.querySelectorAll(".quick-chip");
 
         // 開關聊天視窗
+        // 開關聊天視窗
         function toggleChat(forceOpen) {
           const isOpen =
             typeof forceOpen === "boolean"
               ? forceOpen
               : !chatWindow.classList.contains("open");
-          chatWindow.classList.toggle("open", isOpen);
-          chatWindow.setAttribute("aria-hidden", !isOpen);
-          if (isOpen) chatInput.focus();
+
+          if (isOpen) {
+            chatWindow.removeAttribute("inert");
+            chatWindow.classList.add("open");
+            chatWindow.setAttribute("aria-hidden", "false");
+            chatInput.focus();
+          } else {
+            // 若焦點還在聊天視窗內，先將焦點退回啟動按鈕，避免 aria-hidden 報錯
+            if (chatWindow.contains(document.activeElement)) {
+              launcher.focus();
+            }
+            chatWindow.classList.remove("open");
+            chatWindow.setAttribute("aria-hidden", "true");
+            chatWindow.setAttribute("inert", "");
+          }
         }
 
         launcher.addEventListener("click", () => toggleChat());
@@ -1463,8 +1489,18 @@
             q.includes("多少錢") ||
             q.includes("剪髮")
           ) {
+            setTimeout(() => {
+              toggleChat(false);
+              const aiSection = document.querySelector(".menu-section");
+              if (aiSection) {
+                aiSection.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              }
+            }, 2000);
             return {
-              text: "<strong>Popular Services &amp; Pricing:</strong><br>• Standard Haircut: <strong>$18</strong><br>• AI Hair Spa Shampoo (Herb): <strong>$45</strong><br>• Precision Styling, Botanical Color &amp; Scalp Treatments available.<br><br>You can view the full menu in the Menu section on this page.",
+              text: "<strong>Popular Services &amp; Pricing:</strong><br>• Standard Haircut: <strong>$18</strong><br>• AI Hair Spa Shampoo (Herb): <strong>$45</strong><br>• Precision Styling, Botanical Color &amp; Scalp Treatments available.<br><br>Taking you to the Hair SPA Page...",
             };
           }
 
@@ -1524,6 +1560,16 @@
             q.includes("特價") ||
             q.includes("折扣")
           ) {
+            setTimeout(() => {
+              toggleChat(false);
+              const aiSection = document.querySelector(".offer-card");
+              if (aiSection) {
+                aiSection.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              }
+            }, 2000);
             return {
               text: "<strong>✨ Current Seasonal Offers:</strong><br>• <strong>AI Herbal Scalp Spa Ritual ($22):</strong> Experience our signature 360° automated hydro-massage &amp; botanical scalp care.<br>• <strong>Cut &amp; Scalp Spa Combo:</strong> Ask in-salon or mention this offer in your booking notes for our seasonal package rate!<br><br>Would you like to reserve a spot?",
               action: "jumpToBooking",
@@ -1589,6 +1635,28 @@
           chip.addEventListener("click", function () {
             handleUserQuery(this.getAttribute("data-q"));
           });
+        });
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // 用逗號同時選取 .image-frame 和 .shampooImage-frame
+        const frames = document.querySelectorAll(
+          ".image-frame, .shampooImage-frame",
+        );
+
+        frames.forEach((frame) => {
+          const slides = frame.querySelectorAll(".slide");
+          let currentIndex = 0;
+          const intervalTime = 3000; // 每 3 秒切換一次
+
+          if (slides.length > 1) {
+            setInterval(() => {
+              slides[currentIndex].classList.remove("active");
+              currentIndex = (currentIndex + 1) % slides.length;
+              slides[currentIndex].classList.add("active");
+            }, intervalTime);
+          }
         });
       });
     </script>
