@@ -565,6 +565,12 @@
             </div>
             <div class="menu-item">
               <div class="item-info">
+                <span class="item-name">Low/Taper/Mullet Fade</span>
+              </div>
+              <span class="item-price">$30</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
                 <span class="item-name">Beard Trim / Line</span>
               </div>
               <span class="item-price">$12</span>
@@ -864,7 +870,7 @@
     </footer>
 
     <!-- AI 客服懸浮按鈕與視窗 -->
-    <!-- 進站 3 秒自動顯示的歡迎氣泡 -->
+    <!-- 進站 3 秒自動顯示的歡迎氣泡（含當季優惠提示） -->
     <div id="aiChatGreeting" class="ai-chat-greeting" role="status">
       <button
         type="button"
@@ -874,8 +880,8 @@
       >
         &times;
       </button>
-      <strong>Need help?</strong> Ask about our $22 AI Scalp Spa, prices, or
-      booking!
+      <strong>Seasonal Offer ✨</strong> Ask me about our current salon
+      specials, $22 AI Scalp Spa, or booking!
     </div>
 
     <button
@@ -912,6 +918,14 @@
       </div>
 
       <div class="chat-quick-replies" id="aiQuickReplies">
+        <button
+          type="button"
+          class="quick-chip"
+          data-q="Seasonal Offers"
+          style="border-color: var(--accent-gold); font-weight: 500"
+        >
+          ✨ Seasonal Offers
+        </button>
         <button type="button" class="quick-chip" data-q="Prices & Menu">
           Prices &amp; Menu
         </button>
@@ -1205,18 +1219,19 @@
           ?.textContent.replace(/\s+/g, " ")
           .trim();
 
-        const inquirySelect = document.getElementById("inquiry-type");
+        const inquirySelect = document.getElementById("doService");
         const messageBox = document.getElementById("message");
 
         // 自動選取 Appointment Booking
         if (inquirySelect) {
-          inquirySelect.value = "Appointment";
+          inquirySelect.value = "1 — Appointment Booking";
+          inquirySelect.dispatchEvent(new Event("change"));
         }
 
         // 自動帶入活動名稱與優惠內容到訊息框
         if (messageBox && offerTitle) {
           const priceNote = offerPrice ? ` (${offerPrice})` : "";
-          messageBox.value = `Hi CUT-YOU, I would like to book the "${offerTitle}"${priceNote}.\nPreferred Date & Time: `;
+          messageBox.value = `Hi CUT-YOU, I would like to book the "${offerTitle}"${priceNote}. `;
 
           // 延遲聚焦，避免干擾平滑捲動動畫
           setTimeout(() => {
@@ -1374,6 +1389,7 @@
             if (e.target === greetingClose) return;
             greetingBubble.classList.remove("show");
             toggleChat(true);
+            handleUserQuery("Seasonal Offers");
           });
 
           // 點擊氣泡右上角 ×：僅關閉氣泡
@@ -1435,8 +1451,20 @@
             q.includes("洗頭") ||
             q.includes("頭皮")
           ) {
+            // 延遲 800 毫秒讓客人看到機器人回覆後，自動收起視窗並平滑滑動到 02 INNOVATION FROM TAIWAN
+            setTimeout(() => {
+              toggleChat(false);
+              const aiSection = document.querySelector(".ai-section");
+              if (aiSection) {
+                aiSection.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              }
+            }, 2000);
+
             return {
-              text: "Our <strong>360° Automated AI Herbal Scalp Spa ($45)</strong> uses Taiwan's innovative water-jet hydro-massage technology combined with botanical herbal essence to deeply cleanse follicles, relieve tension, and leave hair silky smooth.",
+              text: "Our <strong>360° Automated AI Herbal Scalp Spa ($45)</strong> uses Taiwan's innovative water-jet hydro-massage technology combined with botanical herbal essence to deeply cleanse follicles, relieve tension, and leave hair silky smooth.<br><br><em>Taking you to the Hair SPA Page...</em>",
             };
           }
 
@@ -1455,6 +1483,23 @@
           ) {
             return {
               text: "<strong>Location:</strong> Shop 2.64, Armadale Shopping City, WA 6112 (Ample free centre parking).<br><br><strong>Opening Hours:</strong><br>• Mon – Fri: 9:00 AM – 5:30 PM<br>• Saturday: 9:00 AM – 5:00 PM<br>• Sunday: 11:00 AM – 5:00 PM",
+            };
+          } // 0. 當季優惠相關（支援點擊快捷按鈕或輸入 offer / promo / special / deal / 優惠 / 折扣）
+          if (
+            q.includes("offer") ||
+            q.includes("promo") ||
+            q.includes("special") ||
+            q.includes("deal") ||
+            q.includes("discount") ||
+            q.includes("seasonal") ||
+            q.includes("優惠") ||
+            q.includes("活動") ||
+            q.includes("特價") ||
+            q.includes("折扣")
+          ) {
+            return {
+              text: "<strong>✨ Current Seasonal Offers:</strong><br>• <strong>AI Herbal Scalp Spa Ritual ($22):</strong> Experience our signature 360° automated hydro-massage &amp; botanical scalp care.<br>• <strong>Cut &amp; Scalp Spa Combo:</strong> Ask in-salon or mention this offer in your booking notes for our seasonal package rate!<br><br>Would you like to reserve a spot?",
+              action: "jumpToBooking",
             };
           }
 
