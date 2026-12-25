@@ -16,6 +16,10 @@
   --border-light: #ddd5e5; /* 細緻淡紫灰隔線 */
   --border-dark: rgba(244, 239, 248, 0.14); /* 深底上的微光細線 */
 
+  /* 補齊以下兩個遺漏的變數，修復小標、懸停與成功提示顏色 */
+  --accent-wood: #b08d6c; /* 溫潤暖木香檳色（用於小標、編號與分類標籤，在淺底上對比更清晰） */
+  --accent-sage: #6e5485; /* 統一對應優雅紫藤主色（用於按鈕懸停與表單成功邊框） */
+
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans:
     "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -33,8 +37,13 @@
   box-sizing: border-box;
 }
 
+/* 1. 修正 fixed 元素在特定手機模擬器被裁切的問題 */
 html {
-  scroll-behavior: smooth;
+  overflow-x: visible !important;
+}
+
+body {
+  overflow-x: clip !important; /* clip 比 hidden 更現代，不會破壞內部的 position: fixed */
 }
 
 body {
@@ -242,12 +251,14 @@ h3,
 
 /* 手機版漢堡按鈕線條改為月光白，展開變 X 後維持可見 */
 .site-header .hamburger-btn span {
-  background-color: #FFFFFF; /* 未展開時：在深紫導覽列上顯示純白線條 */
-  height: 1.5px;             /* 稍微加粗 0.5px，高解析度手機螢幕更清晰 */
+  background-color: #ffffff; /* 未展開時：在深紫導覽列上顯示純白線條 */
+  height: 1.5px; /* 稍微加粗 0.5px，高解析度手機螢幕更清晰 */
 }
 
 .site-header .hamburger-btn.open span {
-  background-color: var(--text-main); /* 點擊展開白底全螢幕選單後：X 變回深紫色 */
+  background-color: var(
+    --text-main
+  ); /* 點擊展開白底全螢幕選單後：X 變回深紫色 */
 }
 
 /* =========================================
@@ -807,7 +818,8 @@ h3,
 .portfolio-filters {
   display: flex;
   justify-content: center;
-  gap: 28px;
+  flex-wrap: wrap; /* 讓手機版篩選按鈕自動換行，不撐破寬度 */
+  gap: 16px 24px;
   margin-bottom: 48px;
 }
 
@@ -1265,4 +1277,450 @@ h3,
 .btn-solid:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+/* =========================================
+   日系紫藤 AI 客服按鈕 (呼吸光暈 + 香檳流光動畫)
+   ========================================= */
+.ai-chat-launcher {
+  position: fixed;
+  bottom: 24px;
+  right: 22px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* 加入明亮優雅紫藤的 3 色高對比漸層，讓流動感更明顯 */
+  background: linear-gradient(120deg, #241b2f 0%, #6e5485 50%, #241b2f 100%);
+  background-size: 200% auto;
+  color: var(--text-on-dark);
+  border: 1.5px solid rgba(194, 163, 133, 0.85);
+  padding: 13px 22px;
+  border-radius: 50px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  /* 節奏加快：漸層 2.8s 循環、強光暈 1.8s 呼吸 */
+  animation:
+    wisteriaGradientFlow 2.8s ease infinite,
+    wisteriaPulseGlow 1.8s ease-in-out infinite;
+  transition: var(--transition);
+}
+
+/* 細緻的香檳金流光每隔幾秒輕輕掃過按鈕表面 */
+.ai-chat-launcher::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 248, 238, 0.42),
+    transparent
+  );
+  transform: skewX(-22deg);
+  animation: champagneShimmer 2.6s infinite;
+  pointer-events: none;
+}
+
+.ai-chat-launcher:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: #ffffff;
+  box-shadow:
+    0 18px 40px -4px rgba(110, 84, 133, 0.85),
+    0 0 24px rgba(194, 163, 133, 0.65);
+}
+
+/* 狀態指示燈：香檳金水波紋擴散 */
+/* 狀態指示燈：更快的水波擴散 */
+.ai-chat-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+  box-shadow: 0 0 10px var(--accent-gold);
+}
+
+.ai-chat-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-gold);
+  animation: dotRipple 1.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* 1. 深紫漸層緩慢流動 */
+@keyframes wisteriaGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 2. 外圍紫藤與香檳金呼吸光暈 */
+@keyframes wisteriaPulseGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 10px 25px -5px rgba(36, 27, 47, 0.5),
+      0 0 0 0 rgba(194, 163, 133, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 14px 32px -4px rgba(110, 84, 133, 0.65),
+      0 0 18px 4px rgba(194, 163, 133, 0.35);
+  }
+}
+
+/* 3. 表面香檳流光掃過 */
+@keyframes champagneShimmer {
+  0% {
+    left: -100%;
+  }
+  35%,
+  100% {
+    left: 160%;
+  }
+}
+
+/* 4. 圓點水波擴散 */
+@keyframes dotRipple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.ai-chat-window {
+  position: fixed !important;
+  right: 16px !important;
+  left: 16px !important;
+  bottom: 82px !important;
+  width: auto !important;
+  max-width: 380px !important;
+  margin-left: auto !important;
+  z-index: 2147483647 !important;
+  height: 520px;
+  max-height: calc(100vh - 120px);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 24px 60px -12px rgba(36, 27, 47, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: var(--transition);
+}
+
+.ai-chat-window.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.ai-chat-header {
+  background-color: var(--bg-deep);
+  color: var(--text-on-dark);
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.ai-chat-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.ai-chat-subtitle {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-top: 2px;
+}
+
+.ai-chat-close {
+  background: none;
+  border: none;
+  color: rgba(244, 239, 248, 0.7);
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: var(--transition);
+}
+
+.ai-chat-close:hover {
+  color: var(--accent-gold);
+}
+
+.ai-chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(180deg, #f8f6fa 0%, #f3eef7 100%);
+}
+
+.chat-msg {
+  max-width: 84%;
+  padding: 12px 16px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  border-radius: 2px;
+}
+
+.chat-msg.bot {
+  align-self: flex-start;
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 4px 12px rgba(36, 27, 47, 0.04);
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.chat-quick-replies {
+  padding: 10px 16px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quick-chip {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quick-chip:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.ai-chat-input-area {
+  display: flex;
+  border-top: 1px solid var(--border-light);
+  background-color: #ffffff;
+}
+
+.ai-chat-input-area input {
+  flex: 1;
+  border: none;
+  padding: 14px 16px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--text-main);
+  outline: none;
+}
+
+.ai-chat-input-area button {
+  background-color: var(--bg-deep);
+  color: var(--accent-gold);
+  border: none;
+  padding: 0 20px;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.ai-chat-input-area button:hover {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.chat-action-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 14px;
+  background-color: var(--bg-deep);
+  color: var(--accent-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+}
+
+/* 確保直向長螢幕手機（如 iPhone 16）在各種瀏覽器工具列狀態下都精準顯示 */
+@media (max-width: 480px) {
+  #aiChatLauncher.ai-chat-launcher {
+    position: fixed !important;
+    right: 16px !important;
+    /* 同時兼顧一般手機與 iPhone 底部安全區 */
+    bottom: 24px !important;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 11px 18px !important;
+    z-index: 2147483647 !important;
+  }
+
+  #aiChatWindow.ai-chat-window {
+    position: fixed !important;
+    right: 16px !important;
+    left: 16px !important;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    max-width: none !important;
+    /* 使用 dvh 確保直向手機鍵盤彈出或網址列伸縮時不會超出螢幕頂部 */
+    height: 60dvh !important;
+    max-height: calc(100dvh - 110px) !important;
+    z-index: 2147483647 !important;
+  }
+}
+/* 進站 3 秒自動彈出的歡迎氣泡 */
+.ai-chat-greeting {
+  position: fixed;
+  bottom: 84px;
+  right: 22px;
+  z-index: 2147483646;
+  max-width: 260px;
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 1px solid var(--accent-gold);
+  border-left: 3px solid var(--accent-primary);
+  padding: 12px 32px 12px 16px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  box-shadow: 0 14px 32px -6px rgba(36, 27, 47, 0.22);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.ai-chat-greeting.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* 氣泡右下角指向按鈕的小三角 */
+.ai-chat-greeting::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  right: 28px;
+  width: 10px;
+  height: 10px;
+  background-color: #ffffff;
+  border-right: 1px solid var(--accent-gold);
+  border-bottom: 1px solid var(--accent-gold);
+  transform: rotate(45deg);
+}
+
+.greeting-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.greeting-close:hover {
+  color: var(--text-main);
+}
+
+@keyframes wisteriaGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 強化版雙層呼吸光暈 */
+@keyframes wisteriaPulseGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 10px 26px -4px rgba(36, 27, 47, 0.55),
+      0 0 8px 0 rgba(194, 163, 133, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 14px 36px -2px rgba(110, 84, 133, 0.85),
+      0 0 24px 6px rgba(194, 163, 133, 0.65);
+  }
+}
+
+@keyframes champagneShimmer {
+  0% {
+    left: -100%;
+  }
+  45%,
+  100% {
+    left: 160%;
+  }
+}
+
+@keyframes dotRipple {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* 手機版安全位置同步 */
+@media (max-width: 480px) {
+  #aiChatLauncher.ai-chat-launcher {
+    right: 16px !important;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .ai-chat-greeting {
+    right: 16px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    max-width: 240px;
+  }
 }

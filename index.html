@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
 
     <!-- 1. 核心 SEO 標題與描述（針對 Armadale & Perth 在地搜尋） -->
     <title>
@@ -180,7 +183,7 @@
       content="Discover CUT-YOU in Perth, Australia. Experience premium hair styling, personalised hair care and innovative AI Scalp Spa treatments."
     />
 
-    <link rel="canonical" href="https://www.cut-you.com/" />
+    <link rel="canonical" href="https://cut-you.com" />
 
     <meta name="robots" content="index, follow" />
   </head>
@@ -740,24 +743,26 @@
           <!-- 右側：日系極簡聯繫表單 (串接 Google Apps Script) -->
           <div id="booking" class="booking-card">
             <h3>Appointment & Inquiry</h3>
+            <!-- 保留你原本的 <form> 開頭標籤與 id -->
             <form id="contact-form" class="minimal-form">
-              <div class="form-group">
-                <!-- 隱形防機器人陷阱：真人看不到，機器人填了就會被後端直接丟棄 -->
+              <!-- 防線 1 蜜罐欄位：保持隱藏 -->
+              <div style="display: none" aria-hidden="true">
                 <input
                   type="text"
                   name="website_url"
-                  style="display: none !important"
                   tabindex="-1"
                   autocomplete="off"
                 />
+              </div>
 
+              <div class="form-group">
                 <label for="name">Name *</label>
                 <input
                   type="text"
                   id="name"
                   name="name"
-                  placeholder="Your full name"
                   required
+                  placeholder="Your full name"
                 />
               </div>
 
@@ -768,12 +773,12 @@
                     type="email"
                     id="email"
                     name="email"
-                    placeholder="example@email.com"
                     required
+                    placeholder="you@example.com"
                   />
                 </div>
                 <div class="form-group">
-                  <label for="phone">Phone</label>
+                  <label for="phone">Phone (Optional)</label>
                   <input
                     type="tel"
                     id="phone"
@@ -784,29 +789,57 @@
               </div>
 
               <div class="form-group">
-                <label for="inquiry-type">Services of Interest *</label>
-                <select id="inquiry-type" name="doService" required>
-                  <option value="" disabled selected>
-                    -- Select an option --
+                <label for="doService">Services of Interest *</label>
+                <select id="doService" name="doService" required>
+                  <option value="">-- Select an option --</option>
+                  <option value="1 — Appointment Booking">
+                    1 — Appointment Booking
                   </option>
-                  <option value="Appointment">1 — Appointment Booking</option>
-                  <option value="Feedback">2 — Feedback</option>
-                  <option value="Careers">3 — Careers</option>
-                  <option value="Other">4 — Other</option>
+                  <option value="2 — Feedback">2 — Feedback</option>
+                  <option value="3 — Careers">3 — Careers</option>
+                  <option value="4 — Other">4 — Other</option>
                 </select>
               </div>
 
+              <!-- 只有選擇「1 — Appointment Booking」時才會自動展開 -->
+              <div
+                id="appointmentFields"
+                class="form-row"
+                style="display: none"
+              >
+                <div class="form-group">
+                  <label for="preferredDate">Preferred Date *</label>
+                  <input type="date" id="preferredDate" name="preferredDate" />
+                </div>
+                <div class="form-group">
+                  <label for="preferredTime">Preferred Time *</label>
+                  <select id="preferredTime" name="preferredTime">
+                    <option value="">-- Select time --</option>
+                    <option value="Morning (9:00 AM – 12:00 PM)">
+                      Morning (9:00 AM – 12:00 PM)
+                    </option>
+                    <option value="Early Afternoon (12:00 PM – 3:00 PM)">
+                      Early Afternoon (12:00 PM – 3:00 PM)
+                    </option>
+                    <option value="Late Afternoon (3:00 PM – 5:30 PM)">
+                      Late Afternoon (3:00 PM – 5:30 PM)
+                    </option>
+                  </select>
+                </div>
+              </div>
+
               <div class="form-group">
-                <label for="message">Message *</label>
+                <label for="message">Message / Desired Service *</label>
                 <textarea
                   id="message"
                   name="message"
                   rows="4"
-                  placeholder="Preferred date, time, or service details..."
                   required
+                  placeholder="Please let us know your desired service (e.g., AI Scalp Spa, Cut, Botanical Color) or any notes..."
                 ></textarea>
               </div>
 
+              <!-- 補回你原本 JS 需要的 id="submit-btn" -->
               <button
                 type="submit"
                 id="submit-btn"
@@ -815,7 +848,7 @@
                 Send Message
               </button>
 
-              <!-- 日系極簡送出狀態提示框 -->
+              <!-- 補回你原本 JS 需要的 id="form-message" -->
               <div id="form-message" class="form-feedback hidden"></div>
             </form>
           </div>
@@ -829,6 +862,85 @@
         <p>© 2026 CUT-YOU. All rights reserved.</p>
       </div>
     </footer>
+
+    <!-- AI 客服懸浮按鈕與視窗 -->
+    <!-- 進站 3 秒自動顯示的歡迎氣泡 -->
+    <div id="aiChatGreeting" class="ai-chat-greeting" role="status">
+      <button
+        type="button"
+        id="greetingClose"
+        class="greeting-close"
+        aria-label="Dismiss"
+      >
+        &times;
+      </button>
+      <strong>Need help?</strong> Ask about our $22 AI Scalp Spa, prices, or
+      booking!
+    </div>
+
+    <button
+      type="button"
+      id="aiChatLauncher"
+      class="ai-chat-launcher"
+      aria-label="Open Salon Concierge"
+    >
+      <span class="ai-chat-dot"></span>
+      <span>AI CHAT</span>
+    </button>
+
+    <div id="aiChatWindow" class="ai-chat-window" aria-hidden="true">
+      <div class="ai-chat-header">
+        <div>
+          <div class="ai-chat-title">CUT-YOU</div>
+          <div class="ai-chat-subtitle">Armadale Hair &amp; AI Scalp Spa</div>
+        </div>
+        <button
+          type="button"
+          id="aiChatClose"
+          class="ai-chat-close"
+          aria-label="Close Chat"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div id="aiChatMessages" class="ai-chat-messages">
+        <div class="chat-msg bot">
+          Welcome to <strong>CUT-YOU Hair &amp; AI Scalp Spa</strong> in
+          Armadale. How may I assist you today?<br /><br />
+        </div>
+      </div>
+
+      <div class="chat-quick-replies" id="aiQuickReplies">
+        <button type="button" class="quick-chip" data-q="Prices & Menu">
+          Prices &amp; Menu
+        </button>
+        <button type="button" class="quick-chip" data-q="AI Scalp Spa">
+          AI Scalp Spa
+        </button>
+        <button
+          type="button"
+          class="quick-chip"
+          data-q="Opening Hours & Location"
+        >
+          Hours &amp; Location
+        </button>
+        <button type="button" class="quick-chip" data-q="Book Appointment">
+          Book Now
+        </button>
+      </div>
+
+      <form id="aiChatForm" class="ai-chat-input-area">
+        <input
+          type="text"
+          id="aiChatInput"
+          placeholder="Ask a question..."
+          autocomplete="off"
+        />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <!-- AI 客服懸浮按鈕與視窗 -->
     <script>
       // 1. 手機版漢堡選單開關（事件委派版，100% 響應點擊）
       document.addEventListener("click", (e) => {
@@ -1182,6 +1294,231 @@
           }
         });
       }
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const contactForm = document.getElementById("contact-form");
+        const serviceSelect = document.getElementById("doService");
+        const appointmentFields = document.getElementById("appointmentFields");
+        const dateInput = document.getElementById("preferredDate");
+        const timeSelect = document.getElementById("preferredTime");
+
+        if (dateInput) {
+          const today = new Date().toISOString().split("T")[0];
+          dateInput.setAttribute("min", today);
+        }
+
+        if (serviceSelect && appointmentFields) {
+          serviceSelect.addEventListener("change", function () {
+            if (this.value === "1 — Appointment Booking") {
+              appointmentFields.style.display = "grid";
+              dateInput.required = true;
+              timeSelect.required = true;
+            } else {
+              appointmentFields.style.display = "none";
+              dateInput.required = false;
+              timeSelect.required = false;
+              dateInput.value = "";
+              timeSelect.value = "";
+            }
+          });
+        }
+
+        // 當表單重置（送出成功後），自動把日期與時段欄位隱藏回預設狀態
+        if (contactForm && appointmentFields) {
+          contactForm.addEventListener("reset", function () {
+            appointmentFields.style.display = "none";
+            dateInput.required = false;
+            timeSelect.required = false;
+          });
+        }
+      });
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const launcher = document.getElementById("aiChatLauncher");
+        const chatWindow = document.getElementById("aiChatWindow");
+        const closeBtn = document.getElementById("aiChatClose");
+        const chatForm = document.getElementById("aiChatForm");
+        const chatInput = document.getElementById("aiChatInput");
+        const messagesBox = document.getElementById("aiChatMessages");
+        const quickChips = document.querySelectorAll(".quick-chip");
+
+        // 開關聊天視窗
+        function toggleChat(forceOpen) {
+          const isOpen =
+            typeof forceOpen === "boolean"
+              ? forceOpen
+              : !chatWindow.classList.contains("open");
+          chatWindow.classList.toggle("open", isOpen);
+          chatWindow.setAttribute("aria-hidden", !isOpen);
+          if (isOpen) chatInput.focus();
+        }
+
+        launcher.addEventListener("click", () => toggleChat());
+        closeBtn.addEventListener("click", () => toggleChat(false)); // 進站 3 秒自動彈出歡迎氣泡
+        const greetingBubble = document.getElementById("aiChatGreeting");
+        const greetingClose = document.getElementById("greetingClose");
+
+        if (greetingBubble) {
+          const greetingTimer = setTimeout(() => {
+            // 如果訪客還沒自己點開聊天視窗，就顯示歡迎氣泡
+            if (!chatWindow.classList.contains("open")) {
+              greetingBubble.classList.add("show");
+            }
+          }, 3000);
+
+          // 點擊氣泡本體：隱藏氣泡並直接打開 AI 聊天視窗
+          greetingBubble.addEventListener("click", function (e) {
+            if (e.target === greetingClose) return;
+            greetingBubble.classList.remove("show");
+            toggleChat(true);
+          });
+
+          // 點擊氣泡右上角 ×：僅關閉氣泡
+          if (greetingClose) {
+            greetingClose.addEventListener("click", function (e) {
+              e.stopPropagation();
+              greetingBubble.classList.remove("show");
+            });
+          }
+
+          // 只要訪客點開按鈕，就自動收起氣泡並取消計時器
+          launcher.addEventListener("click", function () {
+            clearTimeout(greetingTimer);
+            greetingBubble.classList.remove("show");
+          });
+        }
+
+        // 知識庫比對（支援英文與中文關鍵字）
+        function getBotReply(rawText) {
+          const q = rawText.toLowerCase();
+
+          // 1. 預約相關
+          if (
+            q.includes("book") ||
+            q.includes("appointment") ||
+            q.includes("reserve") ||
+            q.includes("預約") ||
+            q.includes("時間")
+          ) {
+            return {
+              text: "We welcome both walk-ins and appointments! You can select your preferred date and time directly in our booking form below.",
+              action: "jumpToBooking",
+            };
+          }
+
+          // 2. 價目表相關
+          if (
+            q.includes("price") ||
+            q.includes("menu") ||
+            q.includes("cost") ||
+            q.includes("how much") ||
+            q.includes("cut") ||
+            q.includes("價") ||
+            q.includes("多少錢") ||
+            q.includes("剪髮")
+          ) {
+            return {
+              text: "<strong>Popular Services &amp; Pricing:</strong><br>• Standard Haircut: <strong>$18</strong><br>• AI Hair Spa Shampoo (Herb): <strong>$45</strong><br>• Precision Styling, Botanical Color &amp; Scalp Treatments available.<br><br>You can view the full menu in the Menu section on this page.",
+            };
+          }
+
+          // 3. AI 洗頭機相關
+          if (
+            q.includes("ai") ||
+            q.includes("spa") ||
+            q.includes("shampoo") ||
+            q.includes("machine") ||
+            q.includes("wash") ||
+            q.includes("洗頭") ||
+            q.includes("頭皮")
+          ) {
+            return {
+              text: "Our <strong>360° Automated AI Herbal Scalp Spa ($45)</strong> uses Taiwan's innovative water-jet hydro-massage technology combined with botanical herbal essence to deeply cleanse follicles, relieve tension, and leave hair silky smooth.",
+            };
+          }
+
+          // 4. 營業時間與地址
+          if (
+            q.includes("hour") ||
+            q.includes("open") ||
+            q.includes("where") ||
+            q.includes("location") ||
+            q.includes("address") ||
+            q.includes("parking") ||
+            q.includes("營業") ||
+            q.includes("地址") ||
+            q.includes("幾點") ||
+            q.includes("哪裡")
+          ) {
+            return {
+              text: "<strong>Location:</strong> Shop 2.64, Armadale Shopping City, WA 6112 (Ample free centre parking).<br><br><strong>Opening Hours:</strong><br>• Mon – Fri: 9:00 AM – 5:30 PM<br>• Saturday: 9:00 AM – 5:00 PM<br>• Sunday: 11:00 AM – 5:00 PM",
+            };
+          }
+
+          // 5. 預設回覆
+          return {
+            text: "Thank you for reaching out! For specific hair consultations or custom requests, feel free to send us a note via the form below or email <strong>auQuickcut@gmail.com</strong>.",
+            action: "jumpToBooking",
+          };
+        }
+
+        function appendMessage(html, sender, actionType) {
+          const msgDiv = document.createElement("div");
+          msgDiv.className = `chat-msg ${sender}`;
+          msgDiv.innerHTML = html;
+
+          // 如果有預約引導動作，加上一鍵跳轉按鈕並自動選取 Appointment Booking
+          if (actionType === "jumpToBooking") {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chat-action-link";
+            btn.textContent = "Go to Booking Form →";
+            btn.addEventListener("click", function () {
+              toggleChat(false);
+              const formEl = document.getElementById("contact-form");
+              const serviceSelect = document.getElementById("doService");
+              if (serviceSelect) {
+                serviceSelect.value = "1 — Appointment Booking";
+                serviceSelect.dispatchEvent(new Event("change"));
+              }
+              if (formEl) {
+                formEl.scrollIntoView({ behavior: "smooth", block: "center" });
+              }
+            });
+            msgDiv.appendChild(document.createElement("br"));
+            msgDiv.appendChild(btn);
+          }
+
+          messagesBox.appendChild(msgDiv);
+          messagesBox.scrollTop = messagesBox.scrollHeight;
+        }
+
+        function handleUserQuery(text) {
+          const trimmed = text.trim();
+          if (!trimmed) return;
+          appendMessage(trimmed, "user");
+
+          setTimeout(() => {
+            const reply = getBotReply(trimmed);
+            appendMessage(reply.text, "bot", reply.action);
+          }, 300);
+        }
+
+        chatForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          handleUserQuery(chatInput.value);
+          chatInput.value = "";
+        });
+
+        quickChips.forEach((chip) => {
+          chip.addEventListener("click", function () {
+            handleUserQuery(this.getAttribute("data-q"));
+          });
+        });
+      });
     </script>
   </body>
 </html>
